@@ -1,21 +1,25 @@
-import React, { useState } from 'react';
+import React from 'react';
 import Head from 'next/head';
-import Image from 'next/image';
+import Link from 'next/link';
+import type { GetStaticProps } from 'next';
 import { motion } from 'framer-motion';
-import { ArrowRight, Menu, X, Mail, Phone, Linkedin, Send, MessageCircle } from 'lucide-react';
+import { ArrowRight, Mail, Phone, Linkedin, Send, MessageCircle } from 'lucide-react';
 import { Section } from '../components/Section';
 import { Container } from '../components/Container';
 import { Badge } from '../components/Badge';
 import { Pill } from '../components/Pill';
-import { NavLink } from '../components/NavLink';
 import { Feature } from '../components/Feature';
-
-// === Contact Information ===
-const CONTACT_EMAIL = 'ferhanthenomad@gmail.com';
-const CONTACT_PHONE = '+351 93828 4428';
-const CONTACT_LINKEDIN = 'https://www.linkedin.com/in/ferhansahin/';
-const CONTACT_WHATSAPP = 'http://wa.me/351938284428';
-const CALENDLY_URL = 'https://calendly.com/ferhanthenomad/30min';
+import { SiteHeader } from '../components/SiteHeader';
+import { SiteFooter } from '../components/SiteFooter';
+import { CaseStudyCard } from '../components/CaseStudyCard';
+import { visibleCaseStudies, type CaseStudy } from '../data/caseStudies';
+import {
+  CALENDLY_URL,
+  CONTACT_EMAIL,
+  CONTACT_LINKEDIN,
+  CONTACT_PHONE,
+  CONTACT_WHATSAPP,
+} from '../data/site';
 
 // === Brand Data ===
 const brands: string[][] = [
@@ -31,8 +35,11 @@ const fadeUp = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
 };
 
-export default function Home() {
-  const [open, setOpen] = useState(false);
+interface HomeProps {
+  studies: CaseStudy[];
+}
+
+export default function Home({ studies }: HomeProps) {
 
   // JSON-LD Structured Data for SEO
   const jsonLd = {
@@ -111,68 +118,7 @@ export default function Home() {
       </Head>
 
       <div className="min-h-screen bg-gradient-to-b from-gray-50 via-white to-white text-gray-900">
-        {/* Navigation */}
-        <header className="sticky top-0 z-40 w-full border-b border-gray-200/70 bg-white/80 backdrop-blur">
-          <Container className="flex h-16 items-center justify-between">
-            <a href="#home" className="flex items-center gap-2 font-semibold">
-              <Image
-                src="/og-image.jpg"
-                alt="Ferhan Sahin"
-                width={24}
-                height={24}
-                className="h-6 w-6 rounded-lg object-cover"
-              />
-              <span>Ferhan Sahin</span>
-            </a>
-            <nav className="hidden items-center gap-8 md:flex">
-              <NavLink href="#work" label="Work" />
-              <NavLink href="#services" label="Services" />
-              <NavLink href="#method" label="Method" />
-              <NavLink href="#about" label="About" />
-              <NavLink href="#contact" label="Contact" />
-              <a
-                href={CALENDLY_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-black"
-              >
-                Book a Call <ArrowRight className="h-4 w-4" />
-              </a>
-            </nav>
-            <button
-              className="md:hidden"
-              aria-label="Toggle menu"
-              onClick={() => setOpen((v) => !v)}
-            >
-              {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-            </button>
-          </Container>
-          {/* Mobile menu */}
-          {open && (
-            <div className="border-t border-gray-200 bg-white md:hidden">
-              <Container className="flex flex-col gap-4 py-4">
-                {[
-                  ['#work', 'Work'],
-                  ['#services', 'Services'],
-                  ['#method', 'Method'],
-                  ['#about', 'About'],
-                  ['#contact', 'Contact'],
-                ].map(([href, label]) => (
-                  <NavLink key={href} href={href} label={label} onClick={() => setOpen(false)} />
-                ))}
-                <a
-                  href={CALENDLY_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gray-900 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-black"
-                  onClick={() => setOpen(false)}
-                >
-                  Book a Call <ArrowRight className="h-4 w-4" />
-                </a>
-              </Container>
-            </div>
-          )}
-        </header>
+        <SiteHeader />
 
         {/* Hero */}
         <main id="home">
@@ -196,9 +142,9 @@ export default function Home() {
                 >
                   Let&apos;s build your growth engine <ArrowRight className="h-4 w-4" />
                 </a>
-                <a href="#work" className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-gray-900 hover:bg-gray-50">
+                <Link href="/case-studies/" className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-gray-900 hover:bg-gray-50">
                   See example work
-                </a>
+                </Link>
               </div>
             </motion.div>
           </Container>
@@ -268,44 +214,69 @@ export default function Home() {
             </Container>
           </Section>
 
-          {/* Case Example */}
-          <Section id="case">
-            <Container className="py-12 sm:py-16">
-              <div className="mb-6 flex items-center gap-3">
-                <Badge>Growth Case Example</Badge>
-              </div>
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-                  <h3 className="text-xl font-semibold">SaaS Productivity Platform (Growth Marketing)</h3>
-                  <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-gray-700">
-                    <li>Low activation & inconsistent retention; growth overly dependent on paid.</li>
-                    <li>Mapped aha‑moment, rebuilt onboarding, added in‑product collaboration invites.</li>
-                    <li>Shifted messaging to value narrative; aligned creative with product experience.</li>
-                  </ul>
-                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    <Pill>Time‑to‑value ↓</Pill>
-                    <Pill>Retention ↑</Pill>
-                    <Pill>CAC efficiency ↑</Pill>
-                  </div>
-                  <p className="mt-4 text-sm text-gray-600">Result: growth moved from push → pull; product began to carry acquisition and expansion.</p>
+          {/* Case studies */}
+          {studies.length > 0 ? (
+            <Section id="case-studies">
+              <Container className="py-12 sm:py-16">
+                <div className="mb-6 flex items-center gap-3">
+                  <Badge>Case Studies</Badge>
                 </div>
-                <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-                  <h3 className="text-xl font-semibold">E‑commerce Replatform + Narrative</h3>
-                  <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-gray-700">
-                    <li>Confused value story; high bounce; repeat low.</li>
-                    <li>Rewrote narrative, simplified UX, launched lifecycle journeys.</li>
-                    <li>Introduced UGC & referral triggers; ad creative synced to first‑value moments.</li>
-                  </ul>
-                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    <Pill>Conversion ↑</Pill>
-                    <Pill>Repeat rate ↑</Pill>
-                    <Pill>Blended ROAS ↑</Pill>
-                  </div>
-                  <p className="mt-4 text-sm text-gray-600">Result: healthier revenue mix with compounding organic & owned growth.</p>
+                <h2 className="text-2xl font-bold">Case studies</h2>
+                <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {studies.slice(0, 3).map((s) => (
+                    <CaseStudyCard key={s.slug} study={s} headingLevel="h3" />
+                  ))}
                 </div>
-              </div>
-            </Container>
-          </Section>
+                <div className="mt-8">
+                  <Link
+                    href="/case-studies/"
+                    className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-gray-900 hover:bg-gray-50"
+                  >
+                    See all case studies <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </Container>
+            </Section>
+          ) : (
+            /* Case Example: shown until a case study is published */
+            <Section id="case">
+              <Container className="py-12 sm:py-16">
+                <div className="mb-6 flex items-center gap-3">
+                  <Badge>Growth Case Example</Badge>
+                </div>
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                  <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+                    <h3 className="text-xl font-semibold">SaaS Productivity Platform (Growth Marketing)</h3>
+                    <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-gray-700">
+                      <li>Low activation & inconsistent retention; growth overly dependent on paid.</li>
+                      <li>Mapped aha‑moment, rebuilt onboarding, added in‑product collaboration invites.</li>
+                      <li>Shifted messaging to value narrative; aligned creative with product experience.</li>
+                    </ul>
+                    <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                      <Pill>Time‑to‑value ↓</Pill>
+                      <Pill>Retention ↑</Pill>
+                      <Pill>CAC efficiency ↑</Pill>
+                    </div>
+                    <p className="mt-4 text-sm text-gray-600">Result: growth moved from push → pull; product began to carry acquisition and expansion.</p>
+                  </div>
+                  <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+                    <h3 className="text-xl font-semibold">E‑commerce Replatform + Narrative</h3>
+                    <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-gray-700">
+                      <li>Confused value story; high bounce; repeat low.</li>
+                      <li>Rewrote narrative, simplified UX, launched lifecycle journeys.</li>
+                      <li>Introduced UGC & referral triggers; ad creative synced to first‑value moments.</li>
+                    </ul>
+                    <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                      <Pill>Conversion ↑</Pill>
+                      <Pill>Repeat rate ↑</Pill>
+                      <Pill>Blended ROAS ↑</Pill>
+                    </div>
+                    <p className="mt-4 text-sm text-gray-600">Result: healthier revenue mix with compounding organic & owned growth.</p>
+                  </div>
+                </div>
+              </Container>
+            </Section>
+          )}
 
           {/* About */}
           <Section id="about">
@@ -401,17 +372,12 @@ export default function Home() {
           </Section>
         </main>
 
-        {/* Footer */}
-        <footer className="border-t border-gray-200 bg-white">
-          <Container className="flex flex-col items-center justify-between gap-4 py-8 sm:flex-row">
-            <p className="text-sm text-gray-600">© {new Date().getFullYear()} Ferhan Sahin. All rights reserved.</p>
-            <div className="flex items-center gap-4 text-sm">
-              <a href="#privacy" className="text-gray-600 hover:text-gray-900">Privacy</a>
-              <a href="#terms" className="text-gray-600 hover:text-gray-900">Terms</a>
-            </div>
-          </Container>
-        </footer>
+        <SiteFooter />
       </div>
     </>
   );
 }
+
+export const getStaticProps: GetStaticProps<HomeProps> = async () => ({
+  props: { studies: visibleCaseStudies },
+});
