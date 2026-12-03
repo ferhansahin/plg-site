@@ -222,7 +222,7 @@ export default function Home({ studies }: HomeProps) {
                   <Badge>Case Studies</Badge>
                 </div>
                 <h2 className="text-2xl font-bold">Case studies</h2>
-                <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <div className={`mt-8 grid grid-cols-1 gap-6 md:grid-cols-2${studies.length >= 3 ? ' lg:grid-cols-3' : ''}`}>
                   {studies.slice(0, 3).map((s) => (
                     <CaseStudyCard key={s.slug} study={s} headingLevel="h3" />
                   ))}

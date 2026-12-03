@@ -22,56 +22,93 @@ export interface CaseStudy {
   year: string;
   role: string;
   metrics: Metric[];
-  context: string;
+  // Small caption under the metrics, e.g. "Results, year on year".
+  metricsCaption?: string;
+  context?: string;
   problem: string;
+  // Heading for the bullets. Defaults to "What I did".
+  whatIDidHeading?: string;
+  // A lead phrase before the first colon is shown in bold.
   whatIDid: string[];
-  result: string;
-  forYou: string;
+  result?: string;
+  forYou?: string;
   tools: string[];
-  sourceLink?: { label: string; url: string };
+  // Awards and other recognition, shown as tags.
+  recognition?: string[];
+  sources?: { label: string; url: string }[];
 }
 
 export const caseStudies: CaseStudy[] = [
   {
+    // Source: "Selected work" PDF, December 2026.
     slug: 'uni-compare',
-    // Draft until the [My own part] bullet below is filled or removed.
-    draft: true,
+    draft: false,
     client: 'Uni Compare',
-    headline: '38% more installs and 54% cheaper installs during UK Clearing',
+    headline: 'From student worries to #1 in the App Store',
     summary:
       'A TikTok app-install campaign for a UK university comparison app, in the busiest week of the student year.',
     sector: 'Education app (UK)',
-    year: '2023',
-    role: "Strategist at 360-OM, Uni Compare's growth agency",
+    year: '1 July to 17 August 2023',
+    role: 'Strategy lead, Clearing 2023 TikTok campaign (with 360 OM)',
     metrics: [
-      { value: '+38%', label: 'app installs' },
-      { value: '+43%', label: 'registrations, year on year' },
-      { value: '−54%', label: 'cost per install vs 2022' },
-      { value: '#8', label: 'globally in App Store education on Results Day' },
+      { value: '+38%', label: 'installs (54,380)' },
+      { value: '+43%', label: 'registrations (32,239)' },
+      { value: '£1.12', label: 'cost per install, down from £3.28' },
+      { value: '#1', label: 'App Store Education, #8 overall on Results Day' },
     ],
-    context:
-      'Uni Compare is a UK website and app that helps students research and compare universities. Every summer, Clearing is the rush when students without a place try to find one, mostly right after results day.',
+    metricsCaption: 'Results, year on year',
     problem:
-      'Win app installs and registrations from 18 to 24 year olds in a short, high-pressure window, at a cost the business could sustain.',
+      'Every summer, UK students go through Clearing, the scramble for remaining university places, with little guidance and a lot of stress. Uni Compare wanted to be the app they turned to, and to grow installs in that short window.',
+    whatIDidHeading: 'What we did',
     whatIDid: [
-      'Built the campaign around a student survey, so every ad showed a real Clearing problem and how the app solved it.',
-      "Ran TikTok App Promotion ads with 10 videos and 5 headlines, letting TikTok's automated creative optimisation find the best combinations instead of manual A/B tests.",
-      'Worked with hand-picked education creators on student-made content that followed TikTok trends, with download cards and countdowns in the ads.',
-      '[My own part, e.g. owned measurement from impression to install to registration, and the reporting behind budget decisions]',
+      'Research first: surveyed students who had been through Clearing. Their main worries: not enough guidance, anxiety about phone calls, feeling alone, unclear course availability.',
+      'Problem to solution creative: each worry became an ad showing how the app helps, made with seven education creators for authenticity.',
+      'Testing at scale: 10 videos and 5 headlines, with the best combinations found automatically.',
+      'Built around one key moment: the campaign peaked on A-level Results Day, with countdowns in the retargeting ads.',
     ],
-    result:
-      "+38% installs, +43% registrations and 54% lower cost per install than 2022. The app reached #8 globally in the App Store education category on Results Day, and the approach also lowered install costs on Uni Compare's regular campaigns.",
-    forYou:
-      'If you need installs that turn into registered users, not just cheap clicks, this is how I run it.',
     tools: [
       'TikTok Ads (App Promotion, Smart Creative)',
       'Creator UGC',
       'App install and registration tracking',
     ],
-    sourceLink: {
-      label: "Read TikTok's case study",
-      url: 'https://ads.tiktok.com/business/en/inspiration/uni-compare-tiktok-success-stories',
-    },
+    recognition: [
+      'Paid Social Media Campaign of the Year',
+      'Best Use of TikTok',
+      'UK Digital Excellence Awards',
+      'Official TikTok for Business case study',
+    ],
+    sources: [
+      {
+        label: 'TikTok for Business case study',
+        url: 'https://ads.tiktok.com/business/en/inspiration/uni-compare-tiktok-success-stories',
+      },
+      {
+        label: '360 OM write-up',
+        url: 'https://www.360om.agency/news-insights/tiktok-publishes-uni-compare-360-oms-award-winning-clearing-campaign-case-study',
+      },
+    ],
+  },
+  {
+    // Source: "Selected work" PDF, December 2026.
+    slug: 'crawler',
+    draft: false,
+    client: 'Crawler',
+    headline: 'Letting the data reshape the product',
+    summary:
+      'After relaunching, Crawler needed people to keep coming back and actually use deals in bars, not just download the app.',
+    sector: 'New York nightlife and bar deals app',
+    year: '2026',
+    role: 'Growth Marketing Manager',
+    metrics: [{ value: '~30k', label: 'monthly users' }],
+    problem:
+      'After relaunching, Crawler needed people to keep coming back and actually use deals in bars, not just download the app.',
+    whatIDid: [
+      'Set up the analytics from scratch, so the team could see the full journey from first open to redeeming a deal.',
+      'Ran deep analysis of where users dropped off. The findings changed the product itself, its user experience and design, not only the marketing.',
+    ],
+    result:
+      'The app has since grown to nearly 30,000 monthly active users. The lesson I bring to every client: measure what is really happening before spending more.',
+    tools: [],
   },
   {
     slug: 'meetball',

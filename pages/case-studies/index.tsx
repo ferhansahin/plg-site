@@ -57,7 +57,7 @@ export default function CaseStudiesIndex({ studies }: Props) {
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-gray-700">{DESCRIPTION}</p>
 
             {studies.length > 0 ? (
-              <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <div className={`mt-10 grid grid-cols-1 gap-6 md:grid-cols-2${studies.length >= 3 ? ' lg:grid-cols-3' : ''}`}>
                 {studies.map((s) => (
                   <CaseStudyCard key={s.slug} study={s} />
                 ))}

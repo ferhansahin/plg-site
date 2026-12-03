@@ -19,6 +19,20 @@ interface Props {
   next: NavItem;
 }
 
+// Shows a lead phrase like "Research first:" in bold.
+const Bullet: React.FC<{ text: string }> = ({ text }) => {
+  const i = text.indexOf(': ');
+  if (i > 0 && i < 40) {
+    return (
+      <li>
+        <strong className="font-semibold text-gray-900">{text.slice(0, i + 1)}</strong>
+        {text.slice(i + 1)}
+      </li>
+    );
+  }
+  return <li>{text}</li>;
+};
+
 const Block: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <section className="mt-10">
     <h2 className="text-2xl font-bold">{title}</h2>
@@ -110,27 +124,36 @@ export default function CaseStudyPage({ study, prev, next }: Props) {
                 ))}
               </dl>
             )}
+            {study.metricsCaption && (
+              <p className="mt-3 text-sm text-gray-600">{study.metricsCaption}</p>
+            )}
 
             <div className="max-w-3xl">
-              <Block title="Context">
-                <p className="leading-relaxed">{study.context}</p>
-              </Block>
-              <Block title="The problem">
+              {study.context && (
+                <Block title="Context">
+                  <p className="leading-relaxed">{study.context}</p>
+                </Block>
+              )}
+              <Block title="The challenge">
                 <p className="leading-relaxed">{study.problem}</p>
               </Block>
-              <Block title="What I did">
+              <Block title={study.whatIDidHeading ?? 'What I did'}>
                 <ul className="list-disc space-y-3 pl-5 leading-relaxed">
                   {study.whatIDid.map((item) => (
-                    <li key={item}>{item}</li>
+                    <Bullet key={item} text={item} />
                   ))}
                 </ul>
               </Block>
-              <Block title="The result">
-                <p className="leading-relaxed">{study.result}</p>
-              </Block>
-              <Block title="What this means for you">
-                <p className="leading-relaxed">{study.forYou}</p>
-              </Block>
+              {study.result && (
+                <Block title="The result">
+                  <p className="leading-relaxed">{study.result}</p>
+                </Block>
+              )}
+              {study.forYou && (
+                <Block title="What this means for you">
+                  <p className="leading-relaxed">{study.forYou}</p>
+                </Block>
+              )}
 
               {study.tools.length > 0 && (
                 <section className="mt-10">
@@ -145,19 +168,39 @@ export default function CaseStudyPage({ study, prev, next }: Props) {
                 </section>
               )}
 
-              {study.sourceLink && (
-                <p className="mt-8">
-                  <a
-                    href={study.sourceLink.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-gray-900 underline underline-offset-4 hover:text-black"
-                  >
-                    {study.sourceLink.label}
-                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                    <span className="sr-only">(opens in a new tab)</span>
-                  </a>
-                </p>
+              {study.recognition && study.recognition.length > 0 && (
+                <section className="mt-10">
+                  <h2 className="text-2xl font-bold">Recognition</h2>
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {study.recognition.map((r) => (
+                      <li key={r}>
+                        <Pill>{r}</Pill>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
+              {study.sources && study.sources.length > 0 && (
+                <section className="mt-10">
+                  <h2 className="text-2xl font-bold">Sources</h2>
+                  <ul className="mt-4 space-y-2">
+                    {study.sources.map((src) => (
+                      <li key={src.url}>
+                        <a
+                          href={src.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 text-sm font-semibold text-gray-900 underline underline-offset-4 hover:text-black"
+                        >
+                          {src.label}
+                          <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                          <span className="sr-only">(opens in a new tab)</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
               )}
             </div>
 
