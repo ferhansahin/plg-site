@@ -22,24 +22,52 @@ import {
   TESTIMONIALS,
 } from '../data/site';
 
-const TITLE = 'Ferhan Sahin | Growth consultancy for companies entering new markets';
+const TITLE = 'Ferhan Sahin | Growth marketing consultancy for new markets';
 const DESCRIPTION =
-  'Moving into a new market? I measure first, find the channels that pay back, then set up AI workflows that keep working after the project ends.';
+  'Growth marketing consultancy for startups and brands entering new markets. I measure first, find the channels that pay back, then set up AI workflows your team keeps.';
+
+const fit = [
+  {
+    title: 'You are entering a new market',
+    text: "You're launching in a new country or city and nobody there knows you yet. You need the right first customers, channels and message.",
+    tags: ['Market entry', 'Go-to-market'],
+  },
+  {
+    title: "You can't see what's working",
+    text: "Budget goes into ads and content, but you can't say which channel brings customers who stay and pay.",
+    tags: ['Attribution', 'Product analytics'],
+  },
+  {
+    title: 'You want to own your growth',
+    text: "You have a small team and would rather build the skills and systems in-house than rent another agency.",
+    tags: ['AI workflows', 'Team training'],
+  },
+];
 
 const steps = [
   {
     title: 'Measure first.',
     text: 'Before spending more, I check the tracking and agree what a real customer is: a booking, an activated user, a repeat order. Not a click or a sign-up.',
+    result: 'Clean tracking, a funnel dashboard and one number everyone agrees on.',
+    tags: ['Tracking', 'Funnel analytics'],
   },
   {
     title: 'Fix the weakest step.',
-    text: "One clear view of the funnel shows where people drop out. That's where the first experiments go. What doesn't pay back stops.",
+    text: "The funnel shows where people drop out, so that's where the first experiments go. Tests are ranked by likely payback, and what doesn't pay back stops.",
+    result: 'A ranked test plan and results you can see every week.',
+    tags: ['Conversion', 'Channel tests'],
   },
   {
-    title: 'Build the system.',
-    text: 'Lead research, outreach drafts, reports and lifecycle messages built with AI, with a person approving anything that gets sent. It stays with you when the project ends.',
+    title: 'Automate what works.',
+    text: 'Lead research, outreach drafts, reports and lifecycle messages run on AI workflows, with a person approving anything that gets sent.',
+    result: 'Systems your team owns and runs after the project ends.',
+    tags: ['AI automation', 'Lifecycle', 'CRM'],
   },
 ];
+
+const Tags: React.FC<{ tags: string[] }> = ({ tags }) => (
+  <p className="text-xs font-medium uppercase tracking-[0.12em] text-stone-500">{tags.join(' · ')}</p>
+);
 
 const offers = [
   {
@@ -144,17 +172,17 @@ export default function Home({ studies }: HomeProps) {
           <Section id="fit">
             <Container className={sectionClass}>
               <Eyebrow>Who this is for</Eyebrow>
-              <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
-                You&apos;ll get the most from working with me if:
+              <h2 className="mt-3 max-w-3xl text-2xl font-bold tracking-tight sm:text-3xl">
+                Growth marketing for startups and brands moving into new markets
               </h2>
               <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
-                {[
-                  "You're entering a new country or city, and people there don't know you yet.",
-                  "You spend on marketing but can't say which channel brings customers who stay.",
-                  'You have a small team and would rather build skills in-house than hire another agency.',
-                ].map((item) => (
-                  <li key={item} className="rounded-2xl border border-stone-200 bg-white p-6 leading-relaxed text-stone-700">
-                    {item}
+                {fit.map((f) => (
+                  <li key={f.title} className="flex flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
+                    <h3 className="text-lg font-semibold text-stone-900">{f.title}</h3>
+                    <p className="mt-2 flex-1 leading-relaxed text-stone-700">{f.text}</p>
+                    <div className="mt-5 border-t border-stone-100 pt-4">
+                      <Tags tags={f.tags} />
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -164,13 +192,23 @@ export default function Home({ studies }: HomeProps) {
           {/* How I work */}
           <Section id="method">
             <Container className={sectionClass}>
-              <Eyebrow as="h2">How I work</Eyebrow>
+              <Eyebrow>How I work</Eyebrow>
+              <h2 className="mt-3 max-w-3xl text-2xl font-bold tracking-tight sm:text-3xl">
+                Measure, fix, then automate. In that order.
+              </h2>
               <ol className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
                 {steps.map((s, i) => (
-                  <li key={s.title}>
-                    <p className="text-sm font-semibold text-orange-700">{i + 1}</p>
+                  <li key={s.title} className="flex flex-col border-t-2 border-orange-700 pt-5">
+                    <p className="text-sm font-semibold text-orange-700">0{i + 1}</p>
                     <h3 className="mt-2 text-xl font-semibold">{s.title}</h3>
-                    <p className="mt-2 leading-relaxed text-stone-700">{s.text}</p>
+                    <p className="mt-2 flex-1 leading-relaxed text-stone-700">{s.text}</p>
+                    <p className="mt-4 rounded-xl bg-white p-4 text-sm leading-relaxed text-stone-700">
+                      <span className="font-semibold text-stone-900">You get: </span>
+                      {s.result}
+                    </p>
+                    <div className="mt-4">
+                      <Tags tags={s.tags} />
+                    </div>
                   </li>
                 ))}
               </ol>
