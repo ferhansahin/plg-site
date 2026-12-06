@@ -21,7 +21,7 @@ import {
   TESTIMONIALS,
 } from '../data/site';
 
-const TITLE = 'Ferhan Sahin | Growth marketing for companies entering new markets';
+const TITLE = 'Ferhan Sahin | Growth consultancy for companies entering new markets';
 const DESCRIPTION =
   'Moving into a new market? I measure first, find the channels that pay back, then set up AI workflows that keep working after the project ends.';
 
@@ -74,7 +74,7 @@ export default function Home({ studies }: HomeProps) {
     founder: {
       '@type': 'Person',
       name: 'Ferhan Sahin',
-      jobTitle: 'Growth marketer',
+      jobTitle: 'Growth consultant',
       sameAs: [CONTACT_LINKEDIN],
     },
     areaServed: ['Europe', 'United States'],
