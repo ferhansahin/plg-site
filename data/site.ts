@@ -11,10 +11,12 @@ export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 // A shortlist: the rest are covered by "80+ startups, agencies and founder-led brands".
 export const BRAND_GROUPS: { label: string; brands: string[] }[] = [
   {
-    label: 'Global brands, agency side',
+    label: 'Global and national brands, agency side',
     brands: [
       'Coca-Cola', 'Sanofi', 'Pfizer', 'Timberland', 'Peugeot', 'Renault', 'HP', 'Autodesk',
       "Levi's", 'Dockers', 'Calvin Klein', 'Ferrero', 'Heinz', 'Sazerac', 'Wall Street English',
+      'Kahve Dünyası', 'Sütaş', 'Uludağ', 'Şölen', 'Yargıcı', 'Paşabahçe', 'Petrol Ofisi',
+      'MNG Kargo', 'Vakıfbank', 'Odeabank', 'NN Hayat', 'Harmani Medikal',
     ],
   },
   {
@@ -25,19 +27,12 @@ export const BRAND_GROUPS: { label: string; brands: string[] }[] = [
     ],
   },
   {
-    label: 'Consumer and DTC brands',
+    label: 'E-commerce and DTC brands',
     brands: ['Amberen', 'DermaActiva', 'Equilter', 'Quartz Organics', 'Bathshack', 'StudioSpares', 'Vidiem'],
   },
   {
     label: 'B2B and technology',
     brands: ['Nebim', 'Solita', 'Genesys', 'Otokar', 'WayCool Foods', 'Kamachi Steel Bars'],
-  },
-  {
-    label: 'Türkiye',
-    brands: [
-      'Kahve Dünyası', 'Sütaş', 'Uludağ', 'Şölen', 'Yargıcı', 'Paşabahçe', 'Petrol Ofisi',
-      'MNG Kargo', 'Vakıfbank', 'Odeabank', 'NN Hayat', 'Harmani Medikal',
-    ],
   },
 ];
 
