@@ -254,13 +254,14 @@ export default function Home({ studies }: HomeProps) {
           {TESTIMONIALS.length >= 2 && (
             <Section id="testimonials">
               <Container className={sectionClass}>
-                <Eyebrow as="h2">What clients say</Eyebrow>
+                <Eyebrow as="h2">What clients and colleagues say</Eyebrow>
                 <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
                   {TESTIMONIALS.map((t) => (
                     <figure key={t.name} className="rounded-2xl border border-gray-200 bg-white p-6">
                       <blockquote className="text-lg leading-relaxed text-gray-800">&ldquo;{t.quote}&rdquo;</blockquote>
                       <figcaption className="mt-4 text-sm text-gray-600">
-                        {t.name}, {t.role}, {t.company}
+                        <span className="font-semibold text-gray-900">{t.name}</span>, {t.role}, {t.company}
+                        {t.relation ? ` (${t.relation})` : ''}
                       </figcaption>
                     </figure>
                   ))}
@@ -284,11 +285,14 @@ export default function Home({ studies }: HomeProps) {
                   the measurement first, then decide what to scale and what to stop.
                 </p>
                 <p>
-                  I also run AI Builders Lisbon, a community of people building with AI, and I build my own growth
-                  workflows with Claude every day. Before marketing I planned events, and I still think in-person is
-                  one of the most underused channels there is.
+                  I&apos;ve helped grow AI Builders Lisbon, a community of people building with AI, through its events,
+                  and I build my own growth workflows with Claude every day. Before marketing I planned events, and I
+                  still think in-person is one of the most underused channels there is.
                 </p>
-                <p>Turkish, English, some Portuguese and German. Working with teams in Europe and the US.</p>
+                <p>
+                  I&apos;ve worked in Türkiye, India, the UK, the US and Portugal, so new markets feel familiar. Turkish,
+                  English, some Portuguese and German.
+                </p>
               </div>
             </Container>
           </Section>

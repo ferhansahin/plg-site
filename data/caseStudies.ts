@@ -63,8 +63,9 @@ export const caseStudies: CaseStudy[] = [
     // Source: website rebuild brief, 6 Dec 2026.
     slug: 'meetball',
     draft: true,
+    // Numbers approved for publishing (brief, 6 Dec 2026).
     draftReason:
-      "Has [TO CONFIRM] lines, and needs Stuart's OK for the numbers before it goes live.",
+      'Still has [TO CONFIRM] lines: the "about 2 hours" claim (card and approach), which Claude skills, the number of messages live, and the event series.',
     client: 'Meetball',
     clientDescription: 'an early-stage networking and community platform (Lisbon)',
     headline: 'An AI-native lifecycle programme, built from zero',

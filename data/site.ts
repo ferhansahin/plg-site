@@ -18,5 +18,43 @@ export const BRANDS: string[] = [
   'MNG Kargo', 'Vakıfbank', 'Odeabank', 'NN Hayat',
 ];
 
-// The testimonials section only shows once there are at least two.
-export const TESTIMONIALS: { quote: string; name: string; role: string; company: string }[] = [];
+// From LinkedIn recommendations (6 Dec 2026 brief). Short excerpts, wording unchanged.
+// Before going live: let each person know they'll appear on the site.
+// The section only shows once there are at least two.
+export const TESTIMONIALS: {
+  quote: string;
+  name: string;
+  role: string;
+  company: string;
+  relation?: string;
+}[] = [
+  {
+    quote:
+      'She built multiple MarTech integrations and success-metric frameworks for our accounts, which consistently made complex workflows feel simple and well-organized.',
+    name: 'Laura Fallani',
+    role: 'Senior Advisor',
+    company: 'OSMOS',
+    relation: 'client',
+  },
+  {
+    quote:
+      "She was pivotal in working with our paid social team to drive forward award nominated activity for a [client's] peak campaign in 2023.",
+    name: 'Caroline Constable',
+    role: 'Head of Client Services',
+    company: '360 OM',
+    relation: 'managed Ferhan directly',
+  },
+  {
+    quote:
+      'There is no one better than Ferhan for Martech optimizations and setting up analytics backends.',
+    name: 'Spencer Tahil',
+    role: 'Fractional Head of RevOps and GTM Systems Architect',
+    company: 'Growth Alliance',
+  },
+  {
+    quote: 'Always impressed by her ability to combine execution with community growth.',
+    name: 'Luc Guimberteau',
+    role: 'COO',
+    company: 'AI Builders',
+  },
+];
