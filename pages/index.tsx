@@ -44,12 +44,10 @@ const steps = [
 const offers = [
   {
     title: 'Growth diagnostic',
-    length: '2 weeks',
     text: 'Tracking check, funnel review, and the three things to stop, start and test first. A written plan and one working session.',
   },
   {
     title: 'Market entry project',
-    length: '6 weeks',
     text: 'Pick the first customers and cities, choose the channels, build the target lists, launch the first outreach, and set up the dashboard. Ends with results and a 90-day plan.',
   },
 ];
@@ -188,7 +186,6 @@ export default function Home({ studies }: HomeProps) {
                 {offers.map((o) => (
                   <div key={o.title} className="flex flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
                     <h3 className="text-lg font-semibold">{o.title}</h3>
-                    <p className="mt-1 text-sm font-medium text-orange-700">{o.length}</p>
                     <p className="mt-3 text-sm leading-relaxed text-stone-700">{o.text}</p>
                   </div>
                 ))}
