@@ -379,6 +379,55 @@ export const caseStudies: CaseStudy[] = [
     ],
     tools: [],
   },
+  {
+    // Draft, 6 Dec 2026. Ferhan: "I was managing the growth and marketing strategy for Buffalo Trace, and
+    // localisation". The website rebuild itself was Scene Creative's work (public case study, no results given).
+    slug: 'buffalo-trace',
+    draft: true,
+    draftReason: 'Needs Ferhan to confirm dates, who she worked through, what was localised and any numbers.',
+    client: 'Buffalo Trace',
+    clientDescription: 'a Kentucky bourbon distillery, part of Sazerac',
+    headline: 'Bringing an American bourbon to German drinkers',
+    summary:
+      'I managed the growth and marketing strategy for Buffalo Trace in Germany, including localising the brand for German drinkers and relaunching its German website.',
+    cardTitle: 'bourbon brand, Germany',
+    cardText: 'Growth and marketing strategy, localisation and a website relaunch for the German market.',
+    when: '[TO CONFIRM: year(s)]',
+    role: 'Growth and marketing strategy lead [TO CONFIRM: your title, and whether you worked through Sazerac or an agency]',
+    scope: 'Growth and marketing strategy, localisation, website relaunch',
+    metrics: [],
+    sections: [
+      {
+        heading: 'The challenge',
+        blocks: [
+          {
+            type: 'p',
+            text: "Buffalo Trace has a long history in the US, but German drinkers don't share that context. The brand needed to make sense in German, and its German website was slow and hard to find your way around, which made it harder to discover the products, the story and the distillery tours.",
+          },
+        ],
+      },
+      {
+        heading: 'What I did',
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Strategy: set the growth and marketing plan for the German market, including which channels to use and what to measure.',
+              'Localisation: adapted the brand story, product pages and campaigns for German drinkers, so it read as written for them rather than translated. [TO CONFIRM: what exactly was localised]',
+              'Website relaunch: worked with Scene Creative, who rebuilt buffalotrace.de in 14 days with clearer navigation, faster pages and a mobile-friendly design.',
+              '[TO CONFIRM: anything else, for example social, retail partners, events or paid media]',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'The result',
+        blocks: [{ type: 'p', text: '[TO CONFIRM: any number you can share, for example traffic, enquiries, tour bookings or sales.]' }],
+      },
+    ],
+    tools: [],
+    sources: [{ label: 'Scene Creative: Buffalo Trace website case study', url: 'https://www.scenecreative.io/buffalo-trace-case-study' }],
+  },
 ];
 
 // Not part of the current site map. Kept here so the text isn't lost.
