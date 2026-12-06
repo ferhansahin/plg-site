@@ -18,7 +18,7 @@ export const BRAND_GROUPS: { label: string; brands: string[] }[] = [
     ],
   },
   {
-    label: 'UK',
+    label: 'UK and EU',
     brands: ['Uni Compare', 'Vana Health', 'Trip to Japan', 'Bathshack', 'StudioSpares', 'Ackroyd Legal', 'izisend'],
   },
   {
