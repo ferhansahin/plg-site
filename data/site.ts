@@ -13,9 +13,9 @@ export const BRAND_GROUPS: { label: string; brands: string[] }[] = [
   {
     label: 'Global and national brands, agency side',
     brands: [
-      'Coca-Cola', 'Sanofi', 'Pfizer', 'Timberland', 'Peugeot', 'Renault', 'HP', 'Autodesk',
+      'Coca-Cola', 'Sanofi', 'Pfizer', 'Peugeot', 'Renault', 'HP', 'Autodesk',
       "Levi's", 'Dockers', 'Calvin Klein', 'Ferrero', 'Heinz', 'Sazerac', 'Wall Street English',
-      'Kahve Dünyası', 'Sütaş', 'Uludağ', 'Şölen', 'Yargıcı', 'Paşabahçe', 'Petrol Ofisi',
+      'Kahve Dünyası', 'Sütaş', 'Uludağ', 'Şölen', 'Paşabahçe', 'Petrol Ofisi',
       'MNG Kargo', 'Vakıfbank', 'Odeabank', 'NN Hayat', 'Harmani Medikal',
     ],
   },
@@ -28,7 +28,10 @@ export const BRAND_GROUPS: { label: string; brands: string[] }[] = [
   },
   {
     label: 'E-commerce and DTC brands',
-    brands: ['Amberen', 'DermaActiva', 'Equilter', 'Quartz Organics', 'Bathshack', 'StudioSpares', 'Vidiem'],
+    brands: [
+      'Timberland', 'Tommy Hilfiger', 'Yargıcı', 'Amberen', 'DermaActiva', 'Equilter', 'Quartz Organics',
+      'Bathshack', 'StudioSpares', 'Vidiem',
+    ],
   },
   {
     label: 'B2B and technology',
