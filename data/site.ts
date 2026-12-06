@@ -16,7 +16,7 @@ export const BRAND_GROUPS: { label: string; brands: string[] }[] = [
       'Coca-Cola', 'Sanofi', 'Pfizer', 'Peugeot', 'Renault', 'HP', 'Autodesk',
       "Levi's", 'Dockers', 'Calvin Klein', 'Ferrero', 'Heinz', 'Sazerac', 'Wall Street English',
       'Kahve Dünyası', 'Sütaş', 'Uludağ', 'Şölen', 'Paşabahçe', 'Petrol Ofisi',
-      'MNG Kargo', 'Vakıfbank', 'Odeabank', 'NN Hayat', 'Harmani Medikal',
+      'MNG Kargo', 'Vakıfbank', 'Odeabank', 'NN Hayat', 'Harmoni Medikal',
     ],
   },
   {
