@@ -78,6 +78,10 @@ const offers = [
     title: 'Market entry project',
     text: 'Pick the first customers and cities, choose the channels, build the target lists, launch the first outreach, and set up the dashboard. Ends with results and a 90-day plan.',
   },
+  {
+    title: 'Ongoing growth consultancy',
+    text: 'Part-time, hands-on support once the basics are in place. I run the weekly growth review with your team, keep experiments moving, and coach the people who will own growth.',
+  },
 ];
 
 const sectionClass = 'py-14 sm:py-20 border-t border-stone-100';
@@ -105,7 +109,7 @@ export default function Home({ studies }: HomeProps) {
       sameAs: [CONTACT_LINKEDIN],
     },
     areaServed: ['Europe', 'United States'],
-    serviceType: ['Growth diagnostic', 'Market entry project'],
+    serviceType: ['Growth diagnostic', 'Market entry project', 'Growth consultancy'],
   };
 
   return (
@@ -220,7 +224,7 @@ export default function Home({ studies }: HomeProps) {
             <Container className={sectionClass}>
               <Eyebrow>Services</Eyebrow>
               <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">Ways to work together</h2>
-              <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
                 {offers.map((o) => (
                   <div key={o.title} className="flex flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
                     <h3 className="text-lg font-semibold">{o.title}</h3>
