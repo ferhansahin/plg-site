@@ -22,9 +22,9 @@ import {
   TESTIMONIALS,
 } from '../data/site';
 
-const TITLE = 'Ferhan Sahin | Growth marketing consultancy for startups';
+const TITLE = 'Ferhan Sahin | Growth marketing consultancy for startups and scale-ups';
 const DESCRIPTION =
-  'Growth marketing consultancy for startups and growing brands. I measure first, find the channels that pay back, then set up AI workflows your team keeps.';
+  'Growth marketing consultancy for funded startups, scale-ups and established brands. I measure first, find the channels that pay back, then set up AI workflows your team keeps.';
 
 const fit = [
   {
@@ -70,20 +70,31 @@ const steps = [
   },
 ];
 
+const results = [
+  { value: '~3.8x', label: 'new users a month, April to June 2026,', client: 'Meetball', href: '/case-studies/meetball/' },
+  { value: '#1', label: 'in Education on the App Store,', client: 'Uni Compare', href: '/case-studies/uni-compare/' },
+  { value: '£1.12', label: 'cost per install, down from £3.28,', client: 'Uni Compare', href: '/case-studies/uni-compare/' },
+  { value: '+43%', label: 'registrations year on year,', client: 'Uni Compare', href: '/case-studies/uni-compare/' },
+];
+
 const Tags: React.FC<{ tags: string[] }> = ({ tags }) => (
   <p className="text-xs font-medium uppercase tracking-[0.12em] text-stone-500">{tags.join(' · ')}</p>
 );
 
 const offers = [
   {
+    label: 'Start here',
     title: 'Growth diagnostic',
     text: 'Tracking check, funnel review, and the three things to stop, start and test first. A written plan and one working session.',
   },
   {
-    title: 'Launch project',
-    text: 'For a new product, audience or country. Starting from your positioning, I choose the customers and channels, build the target lists, run the first outreach and measure what pays back. Ends with results and a 90-day plan.',
+    label: 'Flagship',
+    flagship: true,
+    title: 'Growth system build',
+    text: 'I find where your product loses customers, fix the biggest leaks, and automate what works: tracking, lifecycle messages, outreach and reporting, with AI doing the heavy lifting. Works for a new product, audience or country too. Ends with results and a 90-day plan.',
   },
   {
+    label: 'After the build',
     title: 'Ongoing growth consultancy',
     text: 'Part-time, hands-on support once the basics are in place. I run a weekly numbers review with your team, keep experiments and automations moving, and coach the people who will own growth.',
   },
@@ -114,7 +125,7 @@ export default function Home({ studies }: HomeProps) {
       sameAs: [CONTACT_LINKEDIN],
     },
     areaServed: ['Europe', 'United States'],
-    serviceType: ['Growth diagnostic', 'Launch project', 'Growth consultancy'],
+    serviceType: ['Growth diagnostic', 'Growth system build', 'Growth consultancy'],
   };
 
   return (
@@ -155,10 +166,10 @@ export default function Home({ studies }: HomeProps) {
           {/* Hero */}
           <Container className="pt-16 pb-14 sm:pt-28 sm:pb-20">
             <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight sm:text-6xl">
-              Grow your startup without guessing.
+              Grow your business without guessing.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stone-700 sm:text-xl">
-              I help startups and growing brands find the customers and channels that really pay back, fix the weak
+              I help funded startups, scale-ups and established brands find the customers and channels that really pay back, fix the weak
               spots in the funnel, and set up AI systems that keep growth going after the project ends. Launching in a
               new country? I&apos;ve done that in five.
             </p>
@@ -173,6 +184,20 @@ export default function Home({ studies }: HomeProps) {
                 See the work
               </Link>
             </div>
+            <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-stone-200 pt-8 lg:grid-cols-4">
+              {results.map((r) => (
+                <div key={r.value}>
+                  <dt className="sr-only">{r.label}</dt>
+                  <dd className="text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">{r.value}</dd>
+                  <dd className="mt-1 text-sm leading-snug text-stone-600">
+                    {r.label}{' '}
+                    <Link href={r.href} className="font-medium text-orange-700 underline underline-offset-4">
+                      {r.client}
+                    </Link>
+                  </dd>
+                </div>
+              ))}
+            </dl>
             <p className="mt-8 text-sm text-stone-600">
               Worked with Coca-Cola, Sanofi, Pfizer, Leica, Peugeot and 80+ startups and agencies.
             </p>
@@ -183,7 +208,7 @@ export default function Home({ studies }: HomeProps) {
             <Container className={sectionClass}>
               <Eyebrow>Who this is for</Eyebrow>
               <h2 className="mt-3 max-w-3xl text-2xl font-bold tracking-tight sm:text-3xl">
-                Growth marketing for startups and growing brands
+                Growth marketing for funded startups, scale-ups and established brands
               </h2>
               <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
                 {fit.map((f) => (
@@ -232,9 +257,15 @@ export default function Home({ studies }: HomeProps) {
               <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">Ways to work together</h2>
               <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
                 {offers.map((o) => (
-                  <div key={o.title} className="flex flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-                    <h3 className="text-lg font-semibold">{o.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-stone-700">{o.text}</p>
+                  <div
+                    key={o.title}
+                    className={`flex flex-col rounded-2xl p-6 shadow-sm ${o.flagship ? 'bg-stone-900 text-white' : 'border border-stone-200 bg-white'}`}
+                  >
+                    <p className={`text-xs font-semibold uppercase tracking-[0.18em] ${o.flagship ? 'text-orange-300' : 'text-orange-700'}`}>
+                      {o.label}
+                    </p>
+                    <h3 className="mt-2 text-lg font-semibold">{o.title}</h3>
+                    <p className={`mt-3 text-sm leading-relaxed ${o.flagship ? 'text-stone-200' : 'text-stone-700'}`}>{o.text}</p>
                   </div>
                 ))}
               </div>
