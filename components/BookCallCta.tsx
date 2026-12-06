@@ -1,0 +1,40 @@
+import React from 'react';
+import { ArrowRight, Linkedin, Mail } from 'lucide-react';
+import { CALENDLY_URL, CONTACT_EMAIL, CONTACT_LINKEDIN } from '../data/site';
+
+// The closing call to action, shared by the homepage and the case study pages.
+export const BookCallCta: React.FC<{ id?: string }> = ({ id }) => (
+  <section id={id} className="scroll-mt-24 rounded-3xl bg-gray-900 px-6 py-12 text-white sm:px-12 sm:py-16">
+    <h2 className="max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
+      Entering a new market, or not sure what&apos;s working?
+    </h2>
+    <p className="mt-4 max-w-2xl text-lg leading-relaxed text-gray-300">
+      Book 30 minutes. You&apos;ll leave with at least one thing to stop and one thing to test, whether we work
+      together or not.
+    </p>
+    <div className="mt-8 flex flex-wrap items-center gap-3">
+      <a
+        href={CALENDLY_URL}
+        target="_blank"
+        rel="noreferrer"
+        className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-gray-900 hover:bg-gray-100"
+      >
+        Book a call <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      </a>
+      <a
+        href={`mailto:${CONTACT_EMAIL}`}
+        className="inline-flex items-center gap-2 rounded-full border border-gray-600 px-5 py-3 text-sm font-semibold text-white hover:border-gray-400"
+      >
+        Email me <Mail className="h-4 w-4" aria-hidden="true" />
+      </a>
+      <a
+        href={CONTACT_LINKEDIN}
+        target="_blank"
+        rel="noreferrer"
+        className="inline-flex items-center gap-2 rounded-full border border-gray-600 px-5 py-3 text-sm font-semibold text-white hover:border-gray-400"
+      >
+        LinkedIn <Linkedin className="h-4 w-4" aria-hidden="true" />
+      </a>
+    </div>
+  </section>
+);

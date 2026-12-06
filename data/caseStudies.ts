@@ -1,37 +1,57 @@
 // Case studies shown on /case-studies, /case-studies/[slug] and the homepage.
 //
 // Rules:
-// - Text in [square brackets] is a placeholder still to be filled.
-// - Any case study with a placeholder must have draft: true.
+// - Text in [square brackets] is a placeholder or a fact still to confirm.
+// - Any case study with a placeholder, or waiting for a sign-off, must have
+//   draft: true.
 // - Drafts are never built for production (no page, not on the index,
 //   homepage or sitemap). In `npm run dev` they show with a "Draft" label
 //   so they can be previewed.
+// - British English, no em dashes.
 
 export interface Metric {
   value: string;
   label: string;
 }
 
+// Content blocks for the body of a case study page.
+// In "ul" items and "steps" sub-items, a lead phrase before the first colon
+// (e.g. "Research first: ...") is shown in bold.
+export type Block =
+  | { type: 'p'; text: string }
+  | { type: 'ul'; items: string[] }
+  | { type: 'steps'; items: { lead: string; text?: string; items?: string[] }[] }
+  | { type: 'table'; caption: string; headers: string[]; rows: string[][] };
+
+export interface CaseSection {
+  heading: string;
+  blocks: Block[];
+}
+
 export interface CaseStudy {
   slug: string;
   draft: boolean;
+  // Why it is a draft, for whoever picks it up next.
+  draftReason?: string;
   client: string;
+  // One line about the client, shown after the client name.
+  clientDescription: string;
   headline: string;
+  // Meta description for the page.
   summary: string;
-  sector: string;
-  year: string;
+  // Optional page <title>, without " | Ferhan Sahin".
+  // Defaults to "{client}: {headline}".
+  seoTitle?: string;
+  // Card shown on the homepage and the index: "{client}: {cardTitle}".
+  cardTitle: string;
+  cardText: string;
+  when: string;
   role: string;
+  scope?: string;
   metrics: Metric[];
   // Small caption under the metrics, e.g. "Results, year on year".
   metricsCaption?: string;
-  context?: string;
-  problem: string;
-  // Heading for the bullets. Defaults to "What I did".
-  whatIDidHeading?: string;
-  // A lead phrase before the first colon is shown in bold.
-  whatIDid: string[];
-  result?: string;
-  forYou?: string;
+  sections: CaseSection[];
   tools: string[];
   // Awards and other recognition, shown as tags.
   recognition?: string[];
@@ -40,15 +60,147 @@ export interface CaseStudy {
 
 export const caseStudies: CaseStudy[] = [
   {
-    // Source: "Selected work" PDF, December 2026.
+    // Source: website rebuild brief, 6 Dec 2026.
+    slug: 'meetball',
+    draft: true,
+    draftReason:
+      "Has [TO CONFIRM] lines, and needs Stuart's OK for the numbers before it goes live.",
+    client: 'Meetball',
+    clientDescription: 'an early-stage networking and community platform (Lisbon)',
+    headline: 'An AI-native lifecycle programme, built from zero',
+    seoTitle: 'Meetball: an AI-native lifecycle programme',
+    summary:
+      'How I built onboarding, activation and retention journeys for a community app, with Claude, from strategy to live templates.',
+    cardTitle: 'an AI-native lifecycle programme, built from zero',
+    cardText:
+      'Head of Growth. Onboarding, activation and retention journeys across email, push and in-app for three user types, drafted with Claude in about 2 hours [TO CONFIRM] and built into a pipeline from strategy to live template. New users grew from 887 to 3,401 a month between April and June 2026.',
+    when: 'Nov 2025 to Jun 2026',
+    role: 'Head of Growth, the only marketer',
+    scope: 'Lifecycle strategy, email and notification programme, tracking and funnel dashboard',
+    metrics: [
+      { value: '887 → 3,401', label: 'new users a month, April to June 2026' },
+      { value: '~3.8x', label: 'new users, April to June 2026' },
+      { value: '~3.6x', label: 'monthly active users, April to June 2026' },
+    ],
+    sections: [
+      {
+        heading: 'The challenge',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Meetball had three kinds of users (members, event attendees and Space hosts) and almost no lifecycle communication. People signed up, often at events, and many never came back. There was no shared view of where they dropped out, and the team was too small to hand-build dozens of journeys.',
+          },
+        ],
+      },
+      {
+        heading: 'The approach',
+        blocks: [
+          {
+            type: 'steps',
+            items: [
+              {
+                lead: 'Measure first.',
+                text: 'I set up the event tracking and a funnel dashboard, so we could see which step lost the most people.',
+              },
+              {
+                lead: 'Strategy in hours, not weeks.',
+                text: "Using Claude with Meetball's product context, I drafted the full lifecycle strategy (onboarding, activation and retention, for each user type) and the first version of the email and notification map in about 2 hours. [TO CONFIRM]",
+              },
+              {
+                lead: 'One register for every message.',
+                text: 'Each message is one row: priority, journey, trigger event, channel, template, subject, call to action, trigger logic, landing destination, template ID and build status. Engineering could build from it without me in the loop.',
+              },
+              {
+                lead: 'An AI-native pipeline, from idea to live template.',
+                text: 'I turned the process into a set of Claude skills, so each step is repeatable: [TO CONFIRM which]',
+                items: [
+                  'notification strategy and brainstorming, mapped to the user journey',
+                  'the register, checked for well-formed triggers and channel choice',
+                  "copy for every channel in one pass, in Meetball's tone of voice",
+                  'React Email templates, deployed to Resend as drafts',
+                  'push and in-app copy changes as a ready pull request',
+                  'a sync check that flags drift between the register and the live app',
+                ],
+              },
+              {
+                lead: 'Rules across the programme.',
+                items: [
+                  'At most one lifecycle email per user per day, and three push notifications.',
+                  'No push and email for the same immediate action.',
+                  'Email for recovery, not real time.',
+                  'Several events combined into one digest.',
+                  'A message is cancelled if the user already did the action before it sends.',
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'What we built',
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Ten journeys: welcome and profile completion, first action, the core "I can help" loop and conversation recovery, post lifecycle, Space activation for members and for hosts, conference activation, event preparation for hosts, "post for someone", and re-engagement at 14 and 30 days.',
+              'About 30 messages: across email, push and in-app, prioritised P1 to P4 against launch, so the core activation moments shipped first. [TO CONFIRM: number live at the end]',
+              'An event series for Startup World Cup: pre-event, event day, inactive attendee, post-event and feedback.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Results',
+        blocks: [
+          {
+            type: 'table',
+            caption: 'New users and monthly active users, April to June 2026',
+            headers: ['Month', 'New users', 'Monthly active users'],
+            rows: [
+              ['April 2026', '887', '978'],
+              ['May 2026', '1,127', '1,296'],
+              ['June 2026', '3,401', '3,529'],
+            ],
+          },
+          {
+            type: 'ul',
+            items: [
+              'New users grew about 3.8x from April to June, and monthly active users about 3.6x.',
+              'The honest read: monthly active users closely tracked new users, so most activity came from new sign-ups, not returning users. The sign-up journey and early retention were the problem to solve. That is exactly what the lifecycle programme was designed for, and why activation emails came first.',
+              'Meetball wound down in June 2026, before the full programme could run long enough to measure its effect on retention.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: "What I'd do next",
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Fix the sign-up journey first: the biggest drop.',
+              'Measure 7-day and 30-day return rates by cohort, before and after the activation emails.',
+              'Run the event series at the next conference. [TO CONFIRM]',
+            ],
+          },
+        ],
+      },
+    ],
+    tools: ['Claude (custom skills)', 'OneSignal', 'Resend', 'React Email', 'Mixpanel', 'Amplitude'],
+  },
+  {
+    // Source: "Selected work" PDF (Dec 2026) and website rebuild brief (6 Dec 2026).
     slug: 'uni-compare',
     draft: false,
     client: 'Uni Compare',
-    headline: 'From student worries to #1 in the App Store',
+    clientDescription: 'a UK university comparison app',
+    headline: 'From student worries to #1 in Education on the App Store (#8 overall)',
     summary:
       'A TikTok app-install campaign for a UK university comparison app, in the busiest week of the student year.',
-    sector: 'Education app (UK)',
-    year: '1 July to 17 August 2023',
+    cardTitle: 'Clearing 2023 campaign',
+    cardText:
+      'Strategy lead, with 360 OM. Installs up 38% to 54,380 and registrations up 43% to 32,239, while cost per install fell from £3.28 to £1.12. #1 in Education on the App Store on Results Day (#8 overall).',
+    when: '1 July to 17 August 2023',
     role: 'Strategy lead, Clearing 2023 TikTok campaign (with 360 OM)',
     metrics: [
       { value: '+38%', label: 'installs (54,380)' },
@@ -57,14 +209,39 @@ export const caseStudies: CaseStudy[] = [
       { value: '#1', label: 'App Store Education, #8 overall on Results Day' },
     ],
     metricsCaption: 'Results, year on year',
-    problem:
-      'Every summer, UK students go through Clearing, the scramble for remaining university places, with little guidance and a lot of stress. Uni Compare wanted to be the app they turned to, and to grow installs in that short window.',
-    whatIDidHeading: 'What we did',
-    whatIDid: [
-      'Research first: surveyed students who had been through Clearing. Their main worries: not enough guidance, anxiety about phone calls, feeling alone, unclear course availability.',
-      'Problem to solution creative: each worry became an ad showing how the app helps, made with seven education creators for authenticity.',
-      'Testing at scale: 10 videos and 5 headlines, with the best combinations found automatically.',
-      'Built around one key moment: the campaign peaked on A-level Results Day, with countdowns in the retargeting ads.',
+    sections: [
+      {
+        heading: 'The challenge',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Every summer, UK students go through Clearing, the scramble for remaining university places, with little guidance and a lot of stress. Uni Compare wanted to be the app they turned to, and to grow installs in that short window.',
+          },
+        ],
+      },
+      {
+        heading: 'What we did',
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Research first: surveyed students who had been through Clearing. Their main worries: not enough guidance, anxiety about phone calls, feeling alone, unclear course availability.',
+              'Problem to solution creative: each worry became an ad showing how the app helps, made with seven education creators for authenticity.',
+              'Testing at scale: 10 videos and 5 headlines, with the best combinations found automatically.',
+              'Built around one key moment: the campaign peaked on A-level Results Day, with countdowns in the retargeting ads.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Why it worked',
+        blocks: [
+          {
+            type: 'p',
+            text: 'The lower cost per install shows efficiency, not just more spend.',
+          },
+        ],
+      },
     ],
     tools: [
       'TikTok Ads (App Promotion, Smart Creative)',
@@ -89,73 +266,110 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    // Source: "Selected work" PDF, December 2026.
+    // Source: "Selected work" PDF (Dec 2026) and website rebuild brief (6 Dec 2026).
+    // [TO CONFIRM] before adding: a before and after number, and that Osmos
+    // is happy to be named on the page.
     slug: 'crawler',
     draft: false,
     client: 'Crawler',
+    clientDescription: 'a New York nightlife and bar deals app',
     headline: 'Letting the data reshape the product',
     summary:
       'After relaunching, Crawler needed people to keep coming back and actually use deals in bars, not just download the app.',
-    sector: 'New York nightlife and bar deals app',
-    year: '2026',
+    cardTitle: 'nightlife app, New York',
+    cardText:
+      'Growth marketing. Event tracking, drop-off analysis and a daily score card for an app with nearly 30,000 monthly users.',
+    when: '2026',
     role: 'Growth Marketing Manager',
     metrics: [{ value: '~30k', label: 'monthly users' }],
-    problem:
-      'After relaunching, Crawler needed people to keep coming back and actually use deals in bars, not just download the app.',
-    whatIDid: [
-      'Set up the analytics from scratch, so the team could see the full journey from first open to redeeming a deal.',
-      'Ran deep analysis of where users dropped off. The findings changed the product itself, its user experience and design, not only the marketing.',
+    sections: [
+      {
+        heading: 'The challenge',
+        blocks: [
+          {
+            type: 'p',
+            text: 'After relaunching, Crawler needed people to keep coming back and actually use deals in bars, not just download the app.',
+          },
+        ],
+      },
+      {
+        heading: 'What I did',
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Set up the analytics from scratch, so the team could see the full journey from first open to redeeming a deal.',
+              'Ran deep analysis of where users dropped off. The findings changed the product itself, its user experience and design, not only the marketing.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'The result',
+        blocks: [
+          {
+            type: 'p',
+            text: 'The app has since grown to nearly 30,000 monthly active users. The lesson I bring to every client: measure what is really happening before spending more.',
+          },
+        ],
+      },
     ],
-    result:
-      'The app has since grown to nearly 30,000 monthly active users. The lesson I bring to every client: measure what is really happening before spending more.',
     tools: [],
   },
-  {
-    slug: 'meetball',
-    draft: true,
-    client: 'Meetball',
-    headline:
-      'From no tracking to a weekly growth rhythm, as the only marketer [replace with a result once I have one]',
-    summary: 'Building the growth engine for a self-serve consumer platform from zero.',
-    sector: 'Consumer platform, [events and communities]',
-    year: '2025 to 2026',
-    role: 'Head of Growth',
-    // [to fill]
-    metrics: [],
-    context:
-      'Meetball is a self-serve consumer platform for [events and communities]. I joined as Head of Growth in November 2025 as the only marketer, responsible for sign-ups, activation and retention.',
-    problem:
-      'There was no reliable view of the funnel, so nobody could say where people dropped off or which channels brought users who stayed.',
-    whatIDid: [
-      'Measurement first: set up tracking in Amplitude and Mixpanel, agreed what counts as a sign-up, an active user and a retained user, defined a North Star metric, and built the KPI reporting the team worked from each week.',
-      'Fixed activation: wrote the activation framework and onboarding journeys around the first moment users get value, then ran experiments on whichever step lost the most people, across lifecycle messaging, paid, content and outbound.',
-      'New channels: built outbound in Instantly and Apollo from nothing, and created playbooks and organiser dashboards to get attendees active at Startup World Cup and SIM Conference.',
-    ],
-    result: '[to fill]',
-    forYou: "If your product has users but you can't see where they stall, this is where I start.",
-    tools: ['Amplitude', 'Mixpanel', 'Customer.io', 'Instantly', 'Apollo'],
-  },
+];
+
+// Not part of the current site map. Kept here so the text isn't lost.
+export const archivedCaseStudies: CaseStudy[] = [
   {
     slug: 'brenton-way',
     draft: true,
+    draftReason: 'Has placeholders, and is not in the 6 Dec 2026 site map.',
     client: 'Brenton Way',
+    clientDescription: 'a [US] growth and performance agency',
     headline: '+20% [client / customer] retention for US consumer and DTC brands',
     summary:
       "Funnel analytics, forecasting and executive dashboards for a US growth agency's consumer accounts.",
-    sector: 'US consumer and DTC',
-    year: '2024 to 2025',
+    cardTitle: '+20% [client / customer] retention for US consumer and DTC brands',
+    cardText:
+      "Funnel analytics, forecasting and executive dashboards for a US growth agency's consumer accounts.",
+    when: '2024 to 2025',
     role: 'Strategic Account Manager, Growth Analytics',
     metrics: [{ value: '+20%', label: '[client / customer] retention' }],
-    context:
-      'Brenton Way is a [US] growth and performance agency. From July 2024 to July 2025 I led growth analytics for its consumer and DTC accounts, across web, app, CRM and paid acquisition.',
-    problem: '[to fill]',
-    whatIDid: [
-      'One view of the journey: mapped customer journeys in Amplitude, Mixpanel and AppsFlyer to find where buyers dropped off between first visit, first purchase and repeat purchase.',
-      'Forecasts and dashboards: built KPI forecasting frameworks and executive dashboards, so budget decisions used cost per acquisition and later conversion, not platform metrics.',
-      'Moved spend to what paid back: allocated budget across channels by downstream results, cutting channels that looked cheap but brought customers who never returned.',
+    sections: [
+      {
+        heading: 'Context',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Brenton Way is a [US] growth and performance agency. From July 2024 to July 2025 I led growth analytics for its consumer and DTC accounts, across web, app, CRM and paid acquisition.',
+          },
+        ],
+      },
+      { heading: 'The problem', blocks: [{ type: 'p', text: '[to fill]' }] },
+      {
+        heading: 'What I did',
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'One view of the journey: mapped customer journeys in Amplitude, Mixpanel and AppsFlyer to find where buyers dropped off between first visit, first purchase and repeat purchase.',
+              'Forecasts and dashboards: built KPI forecasting frameworks and executive dashboards, so budget decisions used cost per acquisition and later conversion, not platform metrics.',
+              'Moved spend to what paid back: allocated budget across channels by downstream results, cutting channels that looked cheap but brought customers who never returned.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'The result',
+        blocks: [{ type: 'p', text: '+20% [client / customer] retention. [second number if I have one]' }],
+      },
+      {
+        heading: 'What this means for you',
+        blocks: [
+          { type: 'p', text: "If you spend on ads but can't see which customers come back, this is the work." },
+        ],
+      },
     ],
-    result: '+20% [client / customer] retention. [second number if I have one]',
-    forYou: "If you spend on ads but can't see which customers come back, this is the work.",
     tools: ['Amplitude', 'Mixpanel', 'AppsFlyer', 'Looker Studio'],
   },
 ];

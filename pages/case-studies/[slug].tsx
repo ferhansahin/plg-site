@@ -2,14 +2,21 @@ import React from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import type { GetStaticPaths, GetStaticProps } from 'next';
-import { ArrowLeft, ArrowRight, ExternalLink, Send } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
 import { Container } from '../../components/Container';
 import { Pill } from '../../components/Pill';
 import { SiteHeader } from '../../components/SiteHeader';
 import { SiteFooter } from '../../components/SiteFooter';
 import { DraftLabel } from '../../components/CaseStudyCard';
-import { getCaseStudy, visibleCaseStudies, type CaseStudy } from '../../data/caseStudies';
-import { CALENDLY_URL, OG_IMAGE, SITE_URL } from '../../data/site';
+import { BookCallCta } from '../../components/BookCallCta';
+import { LeadText } from '../../components/LeadText';
+import {
+  getCaseStudy,
+  visibleCaseStudies,
+  type Block,
+  type CaseStudy,
+} from '../../data/caseStudies';
+import { OG_IMAGE, SITE_URL } from '../../data/site';
 
 type NavItem = { slug: string; client: string } | null;
 
@@ -19,30 +26,87 @@ interface Props {
   next: NavItem;
 }
 
-// Shows a lead phrase like "Research first:" in bold.
-const Bullet: React.FC<{ text: string }> = ({ text }) => {
-  const i = text.indexOf(': ');
-  if (i > 0 && i < 40) {
-    return (
-      <li>
-        <strong className="font-semibold text-gray-900">{text.slice(0, i + 1)}</strong>
-        {text.slice(i + 1)}
-      </li>
-    );
+const BlockView: React.FC<{ block: Block }> = ({ block }) => {
+  switch (block.type) {
+    case 'p':
+      return <p className="leading-relaxed">{block.text}</p>;
+    case 'ul':
+      return (
+        <ul className="list-disc space-y-3 pl-5 leading-relaxed">
+          {block.items.map((item) => (
+            <li key={item}>
+              <LeadText text={item} />
+            </li>
+          ))}
+        </ul>
+      );
+    case 'steps':
+      return (
+        <ol className="space-y-6">
+          {block.items.map((step, i) => (
+            <li key={step.lead} className="flex gap-4">
+              <span className="mt-0.5 text-sm font-semibold text-indigo-700" aria-hidden="true">
+                {i + 1}
+              </span>
+              <div className="leading-relaxed">
+                <p>
+                  <strong className="font-semibold text-gray-900">{step.lead}</strong>
+                  {step.text ? ` ${step.text}` : ''}
+                </p>
+                {step.items && (
+                  <ul className="mt-3 list-disc space-y-2 pl-5">
+                    {step.items.map((item) => (
+                      <li key={item}>
+                        <LeadText text={item} />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      );
+    case 'table':
+      return (
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[20rem] border-collapse text-left text-sm">
+            <caption className="sr-only">{block.caption}</caption>
+            <thead>
+              <tr className="border-b border-gray-200">
+                {block.headers.map((h) => (
+                  <th key={h} scope="col" className="py-2 pr-4 font-semibold text-gray-900">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row) => (
+                <tr key={row[0]} className="border-b border-gray-100">
+                  {row.map((cell, i) =>
+                    i === 0 ? (
+                      <th key={i} scope="row" className="py-2 pr-4 font-medium text-gray-900">
+                        {cell}
+                      </th>
+                    ) : (
+                      <td key={i} className="py-2 pr-4 tabular-nums">
+                        {cell}
+                      </td>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
   }
-  return <li>{text}</li>;
 };
-
-const Block: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
-  <section className="mt-10">
-    <h2 className="text-2xl font-bold">{title}</h2>
-    <div className="mt-3 text-gray-700">{children}</div>
-  </section>
-);
 
 export default function CaseStudyPage({ study, prev, next }: Props) {
   const url = `${SITE_URL}/case-studies/${study.slug}/`;
-  const title = `${study.client}: ${study.headline} | Ferhan Sahin`;
+  const title = `${study.seoTitle ?? `${study.client}: ${study.headline}`} | Ferhan Sahin`;
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -56,6 +120,13 @@ export default function CaseStudyPage({ study, prev, next }: Props) {
     publisher: { '@type': 'Person', name: 'Ferhan Sahin', url: SITE_URL },
     about: { '@type': 'Organization', name: study.client },
   };
+
+  const facts: [string, string][] = [
+    ['Client', `${study.client}, ${study.clientDescription}`],
+    ['Role', study.role],
+    ['When', study.when],
+  ];
+  if (study.scope) facts.push(['Scope', study.scope]);
 
   return (
     <>
@@ -87,10 +158,10 @@ export default function CaseStudyPage({ study, prev, next }: Props) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </Head>
 
-      <div className="min-h-screen bg-gradient-to-b from-gray-50 via-white to-white text-gray-900">
+      <div className="min-h-screen bg-white text-gray-900">
         <SiteHeader />
         <main>
-          <Container className="pt-10 pb-12 sm:pt-14 sm:pb-16">
+          <Container className="pt-10 pb-16 sm:pt-14 sm:pb-24">
             <Link
               href="/case-studies/"
               className="inline-flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-gray-900"
@@ -101,63 +172,51 @@ export default function CaseStudyPage({ study, prev, next }: Props) {
             {/* Header */}
             <header className="mt-8">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-sm font-semibold text-gray-900">{study.client}</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-700">{study.client}</p>
                 {study.draft && <DraftLabel />}
               </div>
-              <p className="mt-1 text-sm text-gray-600">
-                {study.sector} · {study.year} · {study.role}
-              </p>
-              <h1 className="mt-4 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">
-                {study.headline}
-              </h1>
+              <h1 className="mt-4 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">{study.headline}</h1>
+              <dl className="mt-8 grid max-w-3xl grid-cols-1 gap-x-8 gap-y-3 text-sm sm:grid-cols-[auto_1fr]">
+                {facts.map(([k, v]) => (
+                  <React.Fragment key={k}>
+                    <dt className="font-semibold text-gray-900">{k}</dt>
+                    <dd className="text-gray-700">{v}</dd>
+                  </React.Fragment>
+                ))}
+              </dl>
             </header>
 
             {/* Metrics */}
             {study.metrics.length > 0 && (
-              <dl className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <dl
+                className={`mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2${study.metrics.length >= 4 ? ' lg:grid-cols-4' : study.metrics.length === 3 ? ' lg:grid-cols-3' : ''}`}
+              >
                 {study.metrics.map((m) => (
                   <div key={m.label} className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
                     <dt className="sr-only">{m.label}</dt>
-                    <dd className="text-4xl font-extrabold tracking-tight text-gray-900">{m.value}</dd>
+                    <dd className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">{m.value}</dd>
                     <dd className="mt-1 text-sm text-gray-600">{m.label}</dd>
                   </div>
                 ))}
               </dl>
             )}
-            {study.metricsCaption && (
-              <p className="mt-3 text-sm text-gray-600">{study.metricsCaption}</p>
-            )}
+            {study.metricsCaption && <p className="mt-3 text-sm text-gray-600">{study.metricsCaption}</p>}
 
-            <div className="max-w-3xl">
-              {study.context && (
-                <Block title="Context">
-                  <p className="leading-relaxed">{study.context}</p>
-                </Block>
-              )}
-              <Block title="The challenge">
-                <p className="leading-relaxed">{study.problem}</p>
-              </Block>
-              <Block title={study.whatIDidHeading ?? 'What I did'}>
-                <ul className="list-disc space-y-3 pl-5 leading-relaxed">
-                  {study.whatIDid.map((item) => (
-                    <Bullet key={item} text={item} />
-                  ))}
-                </ul>
-              </Block>
-              {study.result && (
-                <Block title="The result">
-                  <p className="leading-relaxed">{study.result}</p>
-                </Block>
-              )}
-              {study.forYou && (
-                <Block title="What this means for you">
-                  <p className="leading-relaxed">{study.forYou}</p>
-                </Block>
-              )}
+            <div className="max-w-3xl text-gray-700">
+              {study.sections.map((section) => (
+                <section key={section.heading} className="mt-12">
+                  <h2 className="text-2xl font-bold text-gray-900">{section.heading}</h2>
+                  <div className="mt-4 space-y-5">
+                    {section.blocks.map((block, i) => (
+                      <BlockView key={i} block={block} />
+                    ))}
+                  </div>
+                </section>
+              ))}
 
               {study.tools.length > 0 && (
-                <section className="mt-10">
-                  <h2 className="text-2xl font-bold">Tools</h2>
+                <section className="mt-12">
+                  <h2 className="text-2xl font-bold text-gray-900">Tools</h2>
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {study.tools.map((t) => (
                       <li key={t}>
@@ -169,8 +228,8 @@ export default function CaseStudyPage({ study, prev, next }: Props) {
               )}
 
               {study.recognition && study.recognition.length > 0 && (
-                <section className="mt-10">
-                  <h2 className="text-2xl font-bold">Recognition</h2>
+                <section className="mt-12">
+                  <h2 className="text-2xl font-bold text-gray-900">Recognition</h2>
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {study.recognition.map((r) => (
                       <li key={r}>
@@ -182,8 +241,8 @@ export default function CaseStudyPage({ study, prev, next }: Props) {
               )}
 
               {study.sources && study.sources.length > 0 && (
-                <section className="mt-10">
-                  <h2 className="text-2xl font-bold">Sources</h2>
+                <section className="mt-12">
+                  <h2 className="text-2xl font-bold text-gray-900">Sources</h2>
                   <ul className="mt-4 space-y-2">
                     {study.sources.map((src) => (
                       <li key={src.url}>
@@ -191,7 +250,7 @@ export default function CaseStudyPage({ study, prev, next }: Props) {
                           href={src.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 text-sm font-semibold text-gray-900 underline underline-offset-4 hover:text-black"
+                          className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-700 underline underline-offset-4"
                         >
                           {src.label}
                           <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -204,36 +263,31 @@ export default function CaseStudyPage({ study, prev, next }: Props) {
               )}
             </div>
 
-            {/* Call to action */}
-            <section className="mt-12 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-              <h2 className="text-xl font-semibold">Start with a 30‑minute call</h2>
-              <p className="mt-2 text-sm text-gray-700">
-                No pressure, no pitch — just clarity on where growth is stuck and what to do next.
-              </p>
-              <div className="mt-4">
-                <a
-                  href={CALENDLY_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-5 py-3 text-sm font-semibold text-white shadow hover:bg-black"
-                >
-                  Book a discovery call <Send className="h-4 w-4" />
-                </a>
-              </div>
-            </section>
+            <div className="mt-16">
+              <BookCallCta />
+            </div>
 
             {/* Previous / next */}
             {(prev || next) && (
-              <nav aria-label="More case studies" className="mt-10 flex flex-col gap-4 border-t border-gray-200 pt-6 sm:flex-row sm:justify-between">
+              <nav
+                aria-label="More case studies"
+                className="mt-10 flex flex-col gap-4 border-t border-gray-200 pt-6 sm:flex-row sm:justify-between"
+              >
                 {prev ? (
-                  <Link href={`/case-studies/${prev.slug}/`} className="inline-flex items-center gap-2 text-sm font-semibold text-gray-900 hover:underline">
+                  <Link
+                    href={`/case-studies/${prev.slug}/`}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-gray-900 hover:underline"
+                  >
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Previous case study: {prev.client}
                   </Link>
                 ) : (
                   <span />
                 )}
                 {next && (
-                  <Link href={`/case-studies/${next.slug}/`} className="inline-flex items-center gap-2 text-sm font-semibold text-gray-900 hover:underline">
+                  <Link
+                    href={`/case-studies/${next.slug}/`}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-gray-900 hover:underline"
+                  >
                     Next case study: {next.client} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 )}

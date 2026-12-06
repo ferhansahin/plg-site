@@ -2,7 +2,7 @@ import React from 'react';
 import Head from 'next/head';
 import type { GetStaticProps } from 'next';
 import { Container } from '../../components/Container';
-import { Badge } from '../../components/Badge';
+import { Eyebrow } from '../../components/Eyebrow';
 import { SiteHeader } from '../../components/SiteHeader';
 import { SiteFooter } from '../../components/SiteFooter';
 import { CaseStudyCard } from '../../components/CaseStudyCard';
@@ -14,8 +14,7 @@ interface Props {
 }
 
 const TITLE = 'Case studies | Ferhan Sahin';
-const DESCRIPTION =
-  'Real work, real numbers. Each one starts with a problem a founder or growth team will recognise.';
+const DESCRIPTION = "A few projects, with the numbers and what I'd do differently.";
 const URL = `${SITE_URL}/case-studies/`;
 
 export default function CaseStudiesIndex({ studies }: Props) {
@@ -46,14 +45,12 @@ export default function CaseStudiesIndex({ studies }: Props) {
         <meta name="twitter:image" content={OG_IMAGE} />
       </Head>
 
-      <div className="min-h-screen bg-gradient-to-b from-gray-50 via-white to-white text-gray-900">
+      <div className="min-h-screen bg-white text-gray-900">
         <SiteHeader />
         <main>
           <Container className="pt-14 pb-12 sm:pt-20 sm:pb-16">
-            <div className="mb-6 flex items-center gap-3">
-              <Badge>Selected Work</Badge>
-            </div>
-            <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">Case studies</h1>
+            <Eyebrow>Selected work</Eyebrow>
+            <h1 className="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-6xl">Case studies</h1>
             <p className="mt-4 max-w-2xl text-lg leading-relaxed text-gray-700">{DESCRIPTION}</p>
 
             {studies.length > 0 ? (
