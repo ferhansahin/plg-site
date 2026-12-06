@@ -72,9 +72,9 @@ const steps = [
 
 const results = [
   { value: '~30k', label: 'monthly active users,', client: 'Crawler', href: '/case-studies/crawler/' },
+  { value: '~3.8x', label: 'new users a month, April to June 2026,', client: 'Meetball', href: '/case-studies/meetball/' },
   { value: '#1', label: 'in Education on the App Store,', client: 'Uni Compare', href: '/case-studies/uni-compare/' },
   { value: '£1.12', label: 'cost per install, down from £3.28,', client: 'Uni Compare', href: '/case-studies/uni-compare/' },
-  { value: '+43%', label: 'registrations year on year,', client: 'Uni Compare', href: '/case-studies/uni-compare/' },
 ];
 
 const Tags: React.FC<{ tags: string[] }> = ({ tags }) => (
