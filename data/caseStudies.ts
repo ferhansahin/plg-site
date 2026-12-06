@@ -330,7 +330,7 @@ export const caseStudies: CaseStudy[] = [
     // onwards, after Ferhan's time, so they are not used as her results.
     slug: 'coca-cola-daha-daha',
     draft: true,
-    draftReason: 'Needs Ferhan to confirm the wording, the dates on Daha Daha and any numbers she can share.',
+    draftReason: 'Ready to publish once Ferhan approves. Add a result section if she shares a number.',
     client: 'Coca-Cola',
     clientDescription: "Daha Daha, Coca-Cola's loyalty app in Türkiye",
     headline: 'The growth strategy and measurement behind Daha Daha',
@@ -339,7 +339,7 @@ export const caseStudies: CaseStudy[] = [
     cardTitle: 'loyalty app, Türkiye',
     cardText:
       'Strategy, measurement and feedback loops for Daha Daha, through Wunderman Thompson.',
-    when: '[TO CONFIRM: years you worked on Daha Daha, within 2019 to 2021]',
+    when: '2020 to 2021',
     role: 'Digital Strategy Consultant, Wunderman Thompson',
     scope: 'Growth strategy, measurement, user acquisition and retention',
     metrics: [],
@@ -351,7 +351,6 @@ export const caseStudies: CaseStudy[] = [
             type: 'p',
             text: "Coca-Cola wanted a direct relationship with its shoppers in Türkiye, not just reach through stores and ads. Daha Daha gives people rewards for entering codes and shopping, so the brand needed to know who joined, who came back and what kept them coming back.",
           },
-          { type: 'p', text: '[TO CONFIRM: the main goal while you were on it, for example sign-ups, active members or codes entered.]' },
         ],
       },
       {
@@ -370,12 +369,6 @@ export const caseStudies: CaseStudy[] = [
           },
         ],
       },
-      {
-        heading: 'The result',
-        blocks: [
-          { type: 'p', text: '[TO CONFIRM: any number you can share from your time on the project.]' },
-        ],
-      },
     ],
     tools: [],
   },
@@ -384,16 +377,16 @@ export const caseStudies: CaseStudy[] = [
     // localisation". The website rebuild itself was Scene Creative's work (public case study, no results given).
     slug: 'buffalo-trace',
     draft: true,
-    draftReason: 'Needs Ferhan to confirm dates, who she worked through, what was localised and any numbers.',
+    draftReason: 'Ready to publish once Ferhan approves. Add a result section if she shares a number.',
     client: 'Buffalo Trace',
     clientDescription: 'a Kentucky bourbon distillery, part of Sazerac',
     headline: 'Bringing an American bourbon to German drinkers',
     summary:
-      'I managed the growth and marketing strategy for Buffalo Trace in Germany, including localising the brand for German drinkers and relaunching its German website.',
+      'At Scene Creative, I managed the growth and marketing strategy for Buffalo Trace in Germany, including localising the brand for German drinkers and relaunching its German website.',
     cardTitle: 'bourbon brand, Germany',
     cardText: 'Growth and marketing strategy, localisation and a website relaunch for the German market.',
-    when: '[TO CONFIRM: year(s)]',
-    role: 'Growth and marketing strategy lead [TO CONFIRM: your title, and whether you worked through Sazerac or an agency]',
+    when: '2021 to 2022',
+    role: 'Growth and marketing strategy, at Scene Creative',
     scope: 'Growth and marketing strategy, localisation, website relaunch',
     metrics: [],
     sections: [
@@ -413,16 +406,11 @@ export const caseStudies: CaseStudy[] = [
             type: 'ul',
             items: [
               'Strategy: set the growth and marketing plan for the German market, including which channels to use and what to measure.',
-              'Localisation: adapted the brand story, product pages and campaigns for German drinkers, so it read as written for them rather than translated. [TO CONFIRM: what exactly was localised]',
-              'Website relaunch: worked with Scene Creative, who rebuilt buffalotrace.de in 14 days with clearer navigation, faster pages and a mobile-friendly design.',
-              '[TO CONFIRM: anything else, for example social, retail partners, events or paid media]',
+              'Localisation: adapted the brand story and product pages for German drinkers, so they read as written for them rather than translated.',
+              'Website relaunch: worked with the Scene Creative team to rebuild buffalotrace.de in 14 days, with clearer navigation, faster pages and a mobile-friendly design.',
             ],
           },
         ],
-      },
-      {
-        heading: 'The result',
-        blocks: [{ type: 'p', text: '[TO CONFIRM: any number you can share, for example traffic, enquiries, tour bookings or sales.]' }],
       },
     ],
     tools: [],
