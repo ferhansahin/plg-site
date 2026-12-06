@@ -324,6 +324,61 @@ export const caseStudies: CaseStudy[] = [
     ],
     tools: [],
   },
+  {
+    // Draft, 6 Dec 2026. Role and project come from Ferhan's own description and her LinkedIn role at
+    // Wunderman Thompson (Jul 2019 to Feb 2021). Public Daha Daha results (MMA, WARC, Meta) are from 2022
+    // onwards, after Ferhan's time, so they are not used as her results.
+    slug: 'coca-cola-daha-daha',
+    draft: true,
+    draftReason: 'Needs Ferhan to confirm the wording, the dates on Daha Daha and any numbers she can share.',
+    client: 'Coca-Cola',
+    clientDescription: "Daha Daha, Coca-Cola's loyalty app in Türkiye",
+    headline: 'The growth strategy and measurement behind Daha Daha',
+    summary:
+      "Through Wunderman Thompson, I helped shape the strategy, measurement and feedback loop for Daha Daha, the app Coca-Cola uses to reward its shoppers in Türkiye.",
+    cardTitle: 'loyalty app, Türkiye',
+    cardText:
+      'Strategy, measurement and feedback loops for Daha Daha, through Wunderman Thompson.',
+    when: '[TO CONFIRM: years you worked on Daha Daha, within 2019 to 2021]',
+    role: 'Digital Strategy Consultant, Wunderman Thompson',
+    scope: 'Growth strategy, measurement, user acquisition and retention',
+    metrics: [],
+    sections: [
+      {
+        heading: 'The challenge',
+        blocks: [
+          {
+            type: 'p',
+            text: "Coca-Cola wanted a direct relationship with its shoppers in Türkiye, not just reach through stores and ads. Daha Daha gives people rewards for entering codes and shopping, so the brand needed to know who joined, who came back and what kept them coming back.",
+          },
+          { type: 'p', text: '[TO CONFIRM: the main goal while you were on it, for example sign-ups, active members or codes entered.]' },
+        ],
+      },
+      {
+        heading: 'What I did',
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Strategy: built the digital marketing roadmap, with forecasts and targets for every channel.',
+              'Measurement: agreed what counts as an active member, and set up how sign-ups, activation and retention were tracked.',
+              'Funnel analysis: looked at the whole journey from first ad to code entry, and turned the gaps into tests.',
+              'Retention: grouped users by how often and how they used the app, and followed each group over time to see who stayed.',
+              'Feedback loop: brought user research and customer feedback back into the product plan, working with the engineering teams.',
+              "Agency lead: worked between Coca-Cola and its media and creative agencies, and made sure campaigns met the brand's standard.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'The result',
+        blocks: [
+          { type: 'p', text: '[TO CONFIRM: any number you can share from your time on the project.]' },
+        ],
+      },
+    ],
+    tools: [],
+  },
 ];
 
 // Not part of the current site map. Kept here so the text isn't lost.
