@@ -56,11 +56,10 @@ export const TESTIMONIALS: {
   },
   {
     quote:
-      "She was pivotal in working with our paid social team to drive forward award nominated activity for a [Uni Compare's] peak campaign in 2023.",
+      "She was pivotal in working with our paid social team to drive forward award nominated activity for [Uni Compare's] peak campaign in 2023.",
     name: 'Caroline Constable',
     role: 'Head of Client Services',
     company: '360 OM',
-    relation: 'managed Ferhan directly',
   },
   {
     quote:
