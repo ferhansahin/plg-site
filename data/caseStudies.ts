@@ -103,7 +103,7 @@ export const caseStudies: CaseStudy[] = [
                 text: 'I set up the event tracking and a funnel dashboard, so we could see which step lost the most people.',
               },
               {
-                lead: 'Strategy in hours, not weeks.',
+                lead: 'Strategy in hours.',
                 text: "Using Claude with Meetball's product context, I drafted the full lifecycle strategy (onboarding, activation and retention, for each user type) and the first version of the email and notification map in about 2 hours.",
               },
               {
