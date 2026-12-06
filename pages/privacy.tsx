@@ -7,7 +7,6 @@ import { SiteFooter } from '../components/SiteFooter';
 import { CONTACT_EMAIL, OG_IMAGE, SITE_URL } from '../data/site';
 
 // DRAFT privacy text, written from what the site actually loads today.
-// [TO CONFIRM] what Grona collects, before this goes live.
 const TITLE = 'Privacy | Ferhan Sahin';
 const DESCRIPTION = 'What this website collects, and how to get in touch about your data.';
 const URL = `${SITE_URL}/privacy/`;
@@ -60,7 +59,7 @@ export default function Privacy() {
                   </li>
                   <li>
                     <strong className="font-semibold text-gray-900">Grona:</strong> the site loads a script from
-                    Grona. [TO CONFIRM: what Grona collects and why]
+                    Grona, a third-party service, and Grona&apos;s own privacy policy applies.
                   </li>
                   <li>
                     <strong className="font-semibold text-gray-900">Booking a call:</strong> the &ldquo;Book a

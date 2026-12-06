@@ -21,9 +21,9 @@ import {
   TESTIMONIALS,
 } from '../data/site';
 
-const TITLE = 'Ferhan Sahin | Growth advisor for companies entering new markets';
+const TITLE = 'Ferhan Sahin | Growth marketing for companies entering new markets';
 const DESCRIPTION =
-  'I help founders and marketing leads grow in a new market: the tracking first, then the channels that pay back, then an AI-built system your team can run.';
+  'Moving into a new market? I measure first, find the channels that pay back, then set up AI workflows that keep working after the project ends.';
 
 const steps = [
   {
@@ -36,7 +36,7 @@ const steps = [
   },
   {
     title: 'Build the system.',
-    text: 'Lead research, outreach drafts, reports and lifecycle messages built with AI, with a person approving anything that gets sent. Your team keeps it when I leave.',
+    text: 'Lead research, outreach drafts, reports and lifecycle messages built with AI, with a person approving anything that gets sent. It stays with you when the project ends.',
   },
 ];
 
@@ -47,14 +47,9 @@ const offers = [
     text: 'Tracking check, funnel review, and the three things to stop, start and test first. A written plan and one working session.',
   },
   {
-    title: 'Market entry sprint',
+    title: 'Market entry project',
     length: '6 weeks',
-    text: 'Pick the first customers and cities, choose the channels, build the target lists and first campaigns, and set up the dashboard. Ends with results and a 90-day plan.',
-  },
-  {
-    title: 'Advisory',
-    length: 'monthly',
-    text: 'A working session each month, reviews of plans and results, and quick answers in between. For founders and marketing leads who run the work themselves.',
+    text: 'Pick the first customers and cities, choose the channels, build the target lists, launch the first outreach, and set up the dashboard. Ends with results and a 90-day plan.',
   },
 ];
 
@@ -79,11 +74,11 @@ export default function Home({ studies }: HomeProps) {
     founder: {
       '@type': 'Person',
       name: 'Ferhan Sahin',
-      jobTitle: 'Growth advisor',
+      jobTitle: 'Growth marketer',
       sameAs: [CONTACT_LINKEDIN],
     },
     areaServed: ['Europe', 'United States'],
-    serviceType: ['Growth diagnostic', 'Market entry sprint', 'Growth advisory'],
+    serviceType: ['Growth diagnostic', 'Market entry project'],
   };
 
   return (
@@ -127,8 +122,8 @@ export default function Home({ studies }: HomeProps) {
               Grow in a new market without guessing.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-gray-700 sm:text-xl">
-              I help founders and marketing leads pick the right customers, channels and cities, measure what really
-              pays back, and leave behind a growth system their team can run.
+              Moving into a new country? I help you choose the right customers, channels and cities, measure what
+              really pays back, and set up the systems that keep growth going after the project ends.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href={CALENDLY_URL} target="_blank" rel="noreferrer" className={darkButton}>
@@ -157,17 +152,13 @@ export default function Home({ studies }: HomeProps) {
                 {[
                   "You're entering a new country or city, and people there don't know you yet.",
                   "You spend on marketing but can't say which channel brings customers who stay.",
-                  'Your team is small, and you want systems, not another agency.',
+                  'You have a small team and would rather build skills in-house than hire another agency.',
                 ].map((item) => (
                   <li key={item} className="rounded-2xl border border-gray-200 bg-white p-6 leading-relaxed text-gray-700">
                     {item}
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 max-w-3xl text-gray-700">
-                <strong className="font-semibold text-gray-900">Probably not a fit if</strong> you need someone to run
-                ads day to day. I can introduce you to good people for that.
-              </p>
             </Container>
           </Section>
 
@@ -192,7 +183,7 @@ export default function Home({ studies }: HomeProps) {
             <Container className={sectionClass}>
               <Eyebrow>Services</Eyebrow>
               <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">Ways to work together</h2>
-              <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+              <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
                 {offers.map((o) => (
                   <div key={o.title} className="flex flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
                     <h3 className="text-lg font-semibold">{o.title}</h3>
