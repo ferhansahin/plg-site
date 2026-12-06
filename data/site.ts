@@ -52,7 +52,6 @@ export const TESTIMONIALS: {
     name: 'Laura Fallani',
     role: 'Senior Advisor',
     company: 'OSMOS',
-    relation: 'client',
   },
   {
     quote:
