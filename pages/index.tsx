@@ -1,6 +1,7 @@
 import React from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
+import Image from 'next/image';
 import type { GetStaticProps } from 'next';
 import { ArrowRight } from 'lucide-react';
 import { Section } from '../components/Section';
@@ -272,25 +273,36 @@ export default function Home({ studies }: HomeProps) {
           <Section id="about">
             <Container className={sectionClass}>
               <Eyebrow as="h2">About</Eyebrow>
-              <div className="mt-6 max-w-3xl space-y-4 text-lg leading-relaxed text-stone-700">
-                <p>
-                  I&apos;m Ferhan, a growth marketer based in Lisbon. I&apos;ve spent ten years on both sides: agency
-                  work for global brands like Coca-Cola and Sanofi, and in-house growth as the only marketer at
-                  startups.
-                </p>
-                <p>
-                  Most of my roles started the same way: lots of activity, no reliable view of what worked. So I build
-                  the measurement first, then decide what to scale and what to stop.
-                </p>
-                <p>
-                  I&apos;ve helped grow AI Builders Lisbon, a community of people building with AI, through its events,
-                  and I build my own growth workflows with Claude every day. Before marketing I planned events, and I
-                  still think in-person is one of the most underused channels there is.
-                </p>
-                <p>
-                  I&apos;ve worked in Türkiye, India, the UK, the US and Portugal, so new markets feel familiar. Turkish,
-                  English, some Portuguese and German.
-                </p>
+              <div className="mt-6 grid grid-cols-1 items-start gap-8 md:grid-cols-5 md:gap-12">
+                <div className="mx-auto w-full max-w-xs md:order-last md:col-span-2 md:max-w-none">
+                  <Image
+                    src="/ferhan-sahin.jpg"
+                    alt="Ferhan Sahin, standing with arms crossed on a conference stage"
+                    width={800}
+                    height={1000}
+                    className="aspect-[4/5] w-full rounded-2xl object-cover object-top"
+                  />
+                </div>
+                <div className="space-y-4 text-lg leading-relaxed text-stone-700 md:col-span-3">
+                  <p>
+                    I&apos;m Ferhan, a growth marketer based in Lisbon. I&apos;ve spent ten years on both sides: agency
+                    work for global brands like Coca-Cola and Sanofi, and in-house growth as the only marketer at
+                    startups.
+                  </p>
+                  <p>
+                    Most of my roles started the same way: lots of activity, no reliable view of what worked. So I build
+                    the measurement first, then decide what to scale and what to stop.
+                  </p>
+                  <p>
+                    I&apos;ve helped grow AI Builders Lisbon, a community of people building with AI, through its events,
+                    and I build my own growth workflows with Claude every day. Before marketing I planned events, and I
+                    still think in-person is one of the most underused channels there is.
+                  </p>
+                  <p>
+                    I&apos;ve worked in Türkiye, India, the UK, the US and Portugal, so new markets feel familiar. Turkish,
+                    English, some Portuguese and German.
+                  </p>
+                </div>
               </div>
             </Container>
           </Section>
