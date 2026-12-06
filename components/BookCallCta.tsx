@@ -6,7 +6,7 @@ import { CALENDLY_URL, CONTACT_EMAIL, CONTACT_LINKEDIN } from '../data/site';
 export const BookCallCta: React.FC<{ id?: string }> = ({ id }) => (
   <section id={id} className="scroll-mt-24 rounded-3xl bg-stone-900 px-6 py-12 text-white sm:px-12 sm:py-16">
     <h2 className="max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
-      Entering a new market, or not sure what&apos;s working?
+      Ready to grow, or not sure what&apos;s working?
     </h2>
     <p className="mt-4 max-w-2xl text-lg leading-relaxed text-stone-300">
       Book 30 minutes. You&apos;ll leave with at least one thing to stop and one thing to test, whether we work

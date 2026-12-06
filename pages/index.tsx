@@ -22,20 +22,25 @@ import {
   TESTIMONIALS,
 } from '../data/site';
 
-const TITLE = 'Ferhan Sahin | Growth marketing consultancy for new markets';
+const TITLE = 'Ferhan Sahin | Growth marketing consultancy for startups';
 const DESCRIPTION =
-  'Growth marketing consultancy for startups and brands entering new markets. I measure first, find the channels that pay back, then set up AI workflows your team keeps.';
+  'Growth marketing consultancy for startups and growing brands. I measure first, find the channels that pay back, then set up AI workflows your team keeps.';
 
 const fit = [
   {
-    title: 'You are entering a new market',
-    text: "You're launching in a new country or city and nobody there knows you yet. You need to know which customers, cities and channels to start with.",
-    tags: ['Market entry', 'Channel strategy'],
+    title: 'Growth has stalled',
+    text: "People like the product, but sign-ups, sales or repeat orders have flattened and you're not sure why.",
+    tags: ['Funnel analysis', 'Conversion'],
   },
   {
     title: "You can't see what's working",
     text: "Budget goes into ads and content, but you can't say which channel brings customers who stay and pay.",
     tags: ['Attribution', 'Product analytics'],
+  },
+  {
+    title: "You're launching something new",
+    text: 'A new product, a new customer group or a new country. You need to know who to target first and which channels to test.',
+    tags: ['Launches', 'Market entry'],
   },
   {
     title: 'You want to own your growth',
@@ -75,8 +80,8 @@ const offers = [
     text: 'Tracking check, funnel review, and the three things to stop, start and test first. A written plan and one working session.',
   },
   {
-    title: 'Market entry project',
-    text: 'Turn your positioning into results in a new market: choose the cities and channels, build the target lists, run the first outreach and measure what pays back. Ends with results and a 90-day plan.',
+    title: 'Launch project',
+    text: 'For a new product, audience or country. Starting from your positioning, I choose the customers and channels, build the target lists, run the first outreach and measure what pays back. Ends with results and a 90-day plan.',
   },
   {
     title: 'Ongoing growth consultancy',
@@ -109,7 +114,7 @@ export default function Home({ studies }: HomeProps) {
       sameAs: [CONTACT_LINKEDIN],
     },
     areaServed: ['Europe', 'United States'],
-    serviceType: ['Growth diagnostic', 'Market entry project', 'Growth consultancy'],
+    serviceType: ['Growth diagnostic', 'Launch project', 'Growth consultancy'],
   };
 
   return (
@@ -150,11 +155,12 @@ export default function Home({ studies }: HomeProps) {
           {/* Hero */}
           <Container className="pt-16 pb-14 sm:pt-28 sm:pb-20">
             <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight sm:text-6xl">
-              Grow in a new market without guessing.
+              Grow your startup without guessing.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stone-700 sm:text-xl">
-              Moving into a new country? I help you choose the right customers, channels and cities, measure what
-              really pays back, and set up the systems that keep growth going after the project ends.
+              I help startups and growing brands find the customers and channels that really pay back, fix the weak
+              spots in the funnel, and set up AI systems that keep growth going after the project ends. Launching in a
+              new country? I&apos;ve done that in five.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href={CALENDLY_URL} target="_blank" rel="noreferrer" className={darkButton}>
@@ -177,9 +183,9 @@ export default function Home({ studies }: HomeProps) {
             <Container className={sectionClass}>
               <Eyebrow>Who this is for</Eyebrow>
               <h2 className="mt-3 max-w-3xl text-2xl font-bold tracking-tight sm:text-3xl">
-                Growth marketing for startups and brands moving into new markets
+                Growth marketing for startups and growing brands
               </h2>
-              <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+              <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
                 {fit.map((f) => (
                   <li key={f.title} className="flex flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
                     <h3 className="text-lg font-semibold text-stone-900">{f.title}</h3>
