@@ -11,7 +11,7 @@ interface CaseStudyCardProps {
 export const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ study, headingLevel = 'h2' }) => {
   const Heading = headingLevel;
   return (
-    <article className="flex flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+    <article className="flex flex-col rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
       {study.draft && (
         <div className="mb-3">
           <DraftLabel />
@@ -20,11 +20,11 @@ export const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ study, headingLeve
       <Heading className="text-xl font-semibold leading-snug">
         {study.client}: {study.cardTitle}
       </Heading>
-      <p className="mt-3 text-sm leading-relaxed text-gray-700">{study.cardText}</p>
+      <p className="mt-3 text-sm leading-relaxed text-stone-700">{study.cardText}</p>
       <div className="mt-auto pt-6">
         <Link
           href={`/case-studies/${study.slug}/`}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-700 underline-offset-4 hover:underline"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-orange-700 underline-offset-4 hover:underline"
         >
           Read the case study<span className="sr-only">: {study.client}</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

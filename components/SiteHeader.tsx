@@ -13,13 +13,13 @@ const links: [string, string][] = [
 ];
 
 const bookClass =
-  'inline-flex items-center gap-2 rounded-full bg-gray-900 font-semibold text-white shadow hover:bg-black';
+  'inline-flex items-center gap-2 rounded-full bg-stone-900 font-semibold text-white shadow hover:bg-black';
 
 export const SiteHeader: React.FC = () => {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-gray-200/70 bg-white/85 backdrop-blur">
+    <header className="sticky top-0 z-40 w-full border-b border-stone-200/70 bg-cream/85 backdrop-blur">
       <Container className="flex h-16 items-center justify-between gap-4">
         <Link href="/" className="font-semibold tracking-tight">
           Ferhan Sahin
@@ -43,7 +43,7 @@ export const SiteHeader: React.FC = () => {
         </div>
       </Container>
       {open && (
-        <div className="border-t border-gray-200 bg-white md:hidden">
+        <div className="border-t border-stone-200 bg-white md:hidden">
           <Container className="flex flex-col gap-4 py-4">
             {links.map(([href, label]) => (
               <NavLink key={href} href={href} label={label} onClick={() => setOpen(false)} />

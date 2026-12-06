@@ -31,48 +31,48 @@ export default function Privacy() {
         <meta name="twitter:description" content={DESCRIPTION} />
         <meta name="twitter:image" content={OG_IMAGE} />
       </Head>
-      <div className="min-h-screen bg-white text-gray-900">
+      <div className="min-h-screen bg-cream text-stone-900">
         <SiteHeader />
         <main>
           <Container className="pt-14 pb-16 sm:pt-20 sm:pb-24">
             <Eyebrow>Privacy</Eyebrow>
             <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">Privacy</h1>
-            <div className="mt-8 max-w-3xl space-y-8 leading-relaxed text-gray-700">
-              <p className="text-sm text-gray-600">Last updated: 6 December 2026</p>
+            <div className="mt-8 max-w-3xl space-y-8 leading-relaxed text-stone-700">
+              <p className="text-sm text-stone-600">Last updated: 6 December 2026</p>
               <section>
-                <h2 className="text-xl font-bold text-gray-900">Who runs this site</h2>
+                <h2 className="text-xl font-bold text-stone-900">Who runs this site</h2>
                 <p className="mt-2">
                   Ferhan Sahin, a growth marketer based in Lisbon. You can reach me at{' '}
-                  <a className="font-semibold text-indigo-700 underline" href={`mailto:${CONTACT_EMAIL}`}>
+                  <a className="font-semibold text-orange-700 underline" href={`mailto:${CONTACT_EMAIL}`}>
                     {CONTACT_EMAIL}
                   </a>
                   .
                 </p>
               </section>
               <section>
-                <h2 className="text-xl font-bold text-gray-900">What this site collects</h2>
+                <h2 className="text-xl font-bold text-stone-900">What this site collects</h2>
                 <p className="mt-2">This site has no forms and no accounts.</p>
                 <ul className="mt-3 list-disc space-y-2 pl-5">
                   <li>
-                    <strong className="font-semibold text-gray-900">Hosting:</strong> the site is hosted on Cloudflare,
+                    <strong className="font-semibold text-stone-900">Hosting:</strong> the site is hosted on Cloudflare,
                     which processes technical data such as your IP address to deliver and protect the site.
                   </li>
                   <li>
-                    <strong className="font-semibold text-gray-900">Grona:</strong> the site loads a script from
+                    <strong className="font-semibold text-stone-900">Grona:</strong> the site loads a script from
                     Grona, a third-party service, and Grona&apos;s own privacy policy applies.
                   </li>
                   <li>
-                    <strong className="font-semibold text-gray-900">Booking a call:</strong> the &ldquo;Book a
+                    <strong className="font-semibold text-stone-900">Booking a call:</strong> the &ldquo;Book a
                     call&rdquo; buttons open Calendly, where Calendly&apos;s own privacy policy applies.
                   </li>
                   <li>
-                    <strong className="font-semibold text-gray-900">Email:</strong> if you email me, I use your
+                    <strong className="font-semibold text-stone-900">Email:</strong> if you email me, I use your
                     details only to reply.
                   </li>
                 </ul>
               </section>
               <section>
-                <h2 className="text-xl font-bold text-gray-900">Your rights</h2>
+                <h2 className="text-xl font-bold text-stone-900">Your rights</h2>
                 <p className="mt-2">
                   You can ask to see, correct or delete any personal data I hold about you. Email me and I&apos;ll
                   reply as soon as I can.

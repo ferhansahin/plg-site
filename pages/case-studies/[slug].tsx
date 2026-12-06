@@ -45,12 +45,12 @@ const BlockView: React.FC<{ block: Block }> = ({ block }) => {
         <ol className="space-y-6">
           {block.items.map((step, i) => (
             <li key={step.lead} className="flex gap-4">
-              <span className="mt-0.5 text-sm font-semibold text-indigo-700" aria-hidden="true">
+              <span className="mt-0.5 text-sm font-semibold text-orange-700" aria-hidden="true">
                 {i + 1}
               </span>
               <div className="leading-relaxed">
                 <p>
-                  <strong className="font-semibold text-gray-900">{step.lead}</strong>
+                  <strong className="font-semibold text-stone-900">{step.lead}</strong>
                   {step.text ? ` ${step.text}` : ''}
                 </p>
                 {step.items && (
@@ -73,9 +73,9 @@ const BlockView: React.FC<{ block: Block }> = ({ block }) => {
           <table className="w-full min-w-[20rem] border-collapse text-left text-sm">
             <caption className="sr-only">{block.caption}</caption>
             <thead>
-              <tr className="border-b border-gray-200">
+              <tr className="border-b border-stone-200">
                 {block.headers.map((h) => (
-                  <th key={h} scope="col" className="py-2 pr-4 font-semibold text-gray-900">
+                  <th key={h} scope="col" className="py-2 pr-4 font-semibold text-stone-900">
                     {h}
                   </th>
                 ))}
@@ -83,10 +83,10 @@ const BlockView: React.FC<{ block: Block }> = ({ block }) => {
             </thead>
             <tbody>
               {block.rows.map((row) => (
-                <tr key={row[0]} className="border-b border-gray-100">
+                <tr key={row[0]} className="border-b border-stone-100">
                   {row.map((cell, i) =>
                     i === 0 ? (
-                      <th key={i} scope="row" className="py-2 pr-4 font-medium text-gray-900">
+                      <th key={i} scope="row" className="py-2 pr-4 font-medium text-stone-900">
                         {cell}
                       </th>
                     ) : (
@@ -158,13 +158,13 @@ export default function CaseStudyPage({ study, prev, next }: Props) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </Head>
 
-      <div className="min-h-screen bg-white text-gray-900">
+      <div className="min-h-screen bg-cream text-stone-900">
         <SiteHeader />
         <main>
           <Container className="pt-10 pb-16 sm:pt-14 sm:pb-24">
             <Link
               href="/case-studies/"
-              className="inline-flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-gray-900"
+              className="inline-flex items-center gap-2 text-sm font-medium text-stone-700 hover:text-stone-900"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All case studies
             </Link>
@@ -172,15 +172,15 @@ export default function CaseStudyPage({ study, prev, next }: Props) {
             {/* Header */}
             <header className="mt-8">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-700">{study.client}</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-700">{study.client}</p>
                 {study.draft && <DraftLabel />}
               </div>
               <h1 className="mt-4 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">{study.headline}</h1>
               <dl className="mt-8 grid max-w-3xl grid-cols-1 gap-x-8 gap-y-3 text-sm sm:grid-cols-[auto_1fr]">
                 {facts.map(([k, v]) => (
                   <React.Fragment key={k}>
-                    <dt className="font-semibold text-gray-900">{k}</dt>
-                    <dd className="text-gray-700">{v}</dd>
+                    <dt className="font-semibold text-stone-900">{k}</dt>
+                    <dd className="text-stone-700">{v}</dd>
                   </React.Fragment>
                 ))}
               </dl>
@@ -192,20 +192,20 @@ export default function CaseStudyPage({ study, prev, next }: Props) {
                 className={`mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2${study.metrics.length >= 4 ? ' lg:grid-cols-4' : study.metrics.length === 3 ? ' lg:grid-cols-3' : ''}`}
               >
                 {study.metrics.map((m) => (
-                  <div key={m.label} className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+                  <div key={m.label} className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
                     <dt className="sr-only">{m.label}</dt>
-                    <dd className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">{m.value}</dd>
-                    <dd className="mt-1 text-sm text-gray-600">{m.label}</dd>
+                    <dd className="text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">{m.value}</dd>
+                    <dd className="mt-1 text-sm text-stone-600">{m.label}</dd>
                   </div>
                 ))}
               </dl>
             )}
-            {study.metricsCaption && <p className="mt-3 text-sm text-gray-600">{study.metricsCaption}</p>}
+            {study.metricsCaption && <p className="mt-3 text-sm text-stone-600">{study.metricsCaption}</p>}
 
-            <div className="max-w-3xl text-gray-700">
+            <div className="max-w-3xl text-stone-700">
               {study.sections.map((section) => (
                 <section key={section.heading} className="mt-12">
-                  <h2 className="text-2xl font-bold text-gray-900">{section.heading}</h2>
+                  <h2 className="text-2xl font-bold text-stone-900">{section.heading}</h2>
                   <div className="mt-4 space-y-5">
                     {section.blocks.map((block, i) => (
                       <BlockView key={i} block={block} />
@@ -215,12 +215,12 @@ export default function CaseStudyPage({ study, prev, next }: Props) {
               ))}
 
               {study.testimonial && (
-                <figure className="mt-12 rounded-2xl border border-gray-200 bg-white p-6">
-                  <blockquote className="text-lg leading-relaxed text-gray-800">
+                <figure className="mt-12 rounded-2xl border border-stone-200 bg-white p-6">
+                  <blockquote className="text-lg leading-relaxed text-stone-800">
                     &ldquo;{study.testimonial.quote}&rdquo;
                   </blockquote>
-                  <figcaption className="mt-4 text-sm text-gray-600">
-                    <span className="font-semibold text-gray-900">{study.testimonial.name}</span>,{' '}
+                  <figcaption className="mt-4 text-sm text-stone-600">
+                    <span className="font-semibold text-stone-900">{study.testimonial.name}</span>,{' '}
                     {study.testimonial.role}, {study.testimonial.company}
                   </figcaption>
                 </figure>
@@ -228,7 +228,7 @@ export default function CaseStudyPage({ study, prev, next }: Props) {
 
               {study.tools.length > 0 && (
                 <section className="mt-12">
-                  <h2 className="text-2xl font-bold text-gray-900">Tools</h2>
+                  <h2 className="text-2xl font-bold text-stone-900">Tools</h2>
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {study.tools.map((t) => (
                       <li key={t}>
@@ -241,7 +241,7 @@ export default function CaseStudyPage({ study, prev, next }: Props) {
 
               {study.recognition && study.recognition.length > 0 && (
                 <section className="mt-12">
-                  <h2 className="text-2xl font-bold text-gray-900">Recognition</h2>
+                  <h2 className="text-2xl font-bold text-stone-900">Recognition</h2>
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {study.recognition.map((r) => (
                       <li key={r}>
@@ -254,7 +254,7 @@ export default function CaseStudyPage({ study, prev, next }: Props) {
 
               {study.sources && study.sources.length > 0 && (
                 <section className="mt-12">
-                  <h2 className="text-2xl font-bold text-gray-900">Sources</h2>
+                  <h2 className="text-2xl font-bold text-stone-900">Sources</h2>
                   <ul className="mt-4 space-y-2">
                     {study.sources.map((src) => (
                       <li key={src.url}>
@@ -262,7 +262,7 @@ export default function CaseStudyPage({ study, prev, next }: Props) {
                           href={src.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-700 underline underline-offset-4"
+                          className="inline-flex items-center gap-2 text-sm font-semibold text-orange-700 underline underline-offset-4"
                         >
                           {src.label}
                           <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -283,12 +283,12 @@ export default function CaseStudyPage({ study, prev, next }: Props) {
             {(prev || next) && (
               <nav
                 aria-label="More case studies"
-                className="mt-10 flex flex-col gap-4 border-t border-gray-200 pt-6 sm:flex-row sm:justify-between"
+                className="mt-10 flex flex-col gap-4 border-t border-stone-200 pt-6 sm:flex-row sm:justify-between"
               >
                 {prev ? (
                   <Link
                     href={`/case-studies/${prev.slug}/`}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-gray-900 hover:underline"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-stone-900 hover:underline"
                   >
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Previous case study: {prev.client}
                   </Link>
@@ -298,7 +298,7 @@ export default function CaseStudyPage({ study, prev, next }: Props) {
                 {next && (
                   <Link
                     href={`/case-studies/${next.slug}/`}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-gray-900 hover:underline"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-stone-900 hover:underline"
                   >
                     Next case study: {next.client} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>

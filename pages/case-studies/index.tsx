@@ -45,13 +45,13 @@ export default function CaseStudiesIndex({ studies }: Props) {
         <meta name="twitter:image" content={OG_IMAGE} />
       </Head>
 
-      <div className="min-h-screen bg-white text-gray-900">
+      <div className="min-h-screen bg-cream text-stone-900">
         <SiteHeader />
         <main>
           <Container className="pt-14 pb-12 sm:pt-20 sm:pb-16">
             <Eyebrow>Selected work</Eyebrow>
             <h1 className="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-6xl">Case studies</h1>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-gray-700">{DESCRIPTION}</p>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-stone-700">{DESCRIPTION}</p>
 
             {studies.length > 0 ? (
               <div className={`mt-10 grid grid-cols-1 gap-6 md:grid-cols-2${studies.length >= 3 ? ' lg:grid-cols-3' : ''}`}>
@@ -60,7 +60,7 @@ export default function CaseStudiesIndex({ studies }: Props) {
                 ))}
               </div>
             ) : (
-              <p className="mt-10 text-gray-600">New case studies are on their way. Check back soon.</p>
+              <p className="mt-10 text-stone-600">New case studies are on their way. Check back soon.</p>
             )}
           </Container>
         </main>

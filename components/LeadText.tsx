@@ -1,6 +1,6 @@
 import React from 'react';
 
-const strong = 'font-semibold text-gray-900';
+const strong = 'font-semibold text-stone-900';
 
 // Shows a lead phrase in bold: either "**Lead** rest" or "Lead: rest".
 export const LeadText: React.FC<{ text: string }> = ({ text }) => {
