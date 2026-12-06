@@ -7,26 +7,34 @@ export const CONTACT_WHATSAPP = 'http://wa.me/351938284428';
 export const CALENDLY_URL = 'https://calendly.com/ferhanthenomad/30min';
 export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
-// Brand groups shown on the homepage (6 Dec 2026 brief, confirmed by Ferhan).
+// Brand groups shown on the homepage, by market (agreed with Ferhan, 6 Dec 2026).
+// A shortlist: the rest are covered by "80+ startups, agencies and founder-led brands".
 export const BRAND_GROUPS: { label: string; brands: string[] }[] = [
   {
-    label: 'Global brands, agency side',
+    label: 'Global brands',
     brands: [
-      'Coca-Cola', 'Sanofi', 'Pfizer', 'Timberland', 'Peugeot', 'Renault', 'HP', 'Autodesk',
-      "Levi's", 'Dockers', 'Calvin Klein', 'Ferrero', 'Heinz',
+      'Coca-Cola', 'Sanofi', 'Pfizer', 'Peugeot', 'Renault', 'HP', 'Autodesk', "Levi's",
+      'Calvin Klein', 'Ferrero', 'Heinz', 'Sazerac', 'Wall Street English', 'Leica',
     ],
   },
   {
-    label: 'Startups and consumer apps',
-    brands: ['Uni Compare', 'Crawler', 'EzFill', 'Leica', 'Vexo', 'Malibu Financial'],
+    label: 'UK',
+    brands: ['Uni Compare', 'Vana Health', 'Trip to Japan', 'Bathshack', 'StudioSpares', 'Ackroyd Legal', 'izisend'],
   },
-  { label: 'B2B and technology', brands: ['Nebim', 'Solita', 'Genesys', 'Otokar'] },
   {
-    label: 'Türkiye',
+    label: 'US',
     brands: [
-      'Kahve Dünyası', 'Sütaş', 'Uludağ', 'Şölen', 'Yargıcı', 'Paşabahçe', 'Petrol Ofisi',
-      'MNG Kargo', 'Vakıfbank', 'Odeabank', 'NN Hayat',
+      'Crawler', 'Amberen', 'DermaActiva', 'Equilter', 'Quartz Organics', 'Allure Strands',
+      'Hair with a Cause', 'Sod Farm',
     ],
+  },
+  {
+    label: 'Türkiye and MENA',
+    brands: ['Kahve Dünyası', 'Sütaş', 'Paşabahçe', 'Vakıfbank', 'MNG Kargo', 'Petrol Ofisi', 'Harmani Medikal'],
+  },
+  {
+    label: 'India and APAC',
+    brands: ['WayCool Foods', 'Vidiem', 'Kamachi Steel Bars', 'Sarva Yoga Centres', 'Tuti Patriots'],
   },
 ];
 
