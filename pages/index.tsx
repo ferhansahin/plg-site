@@ -377,10 +377,6 @@ export default function Home({ studies }: HomeProps) {
                     I&apos;ve worked in Türkiye, India, the UK, the US and Portugal, so I&apos;m used to starting from
                     scratch somewhere new. I speak Turkish and English, plus some Portuguese and German.
                   </p>
-                  <p>
-                    For bigger data and AI projects, I team up with Jambo Labs, a data and AI studio from London and
-                    Paris. They get your data ready for AI, and I turn it into growth.
-                  </p>
                 </div>
               </div>
             </Container>
