@@ -24,54 +24,54 @@ import {
 
 const TITLE = 'Ferhan Sahin | Growth marketing consultancy for startups and scale-ups';
 const DESCRIPTION =
-  'Growth marketing consultancy for funded startups, scale-ups and established brands. I measure first, find the channels that pay back, then set up AI workflows your team keeps.';
+  'Growth marketing consultant in Lisbon, working with funded startups, scale-ups and established brands. Better tracking, channels that pay for themselves, and AI workflows your team can run.';
 
 const fit = [
   {
     title: 'Growth has stalled',
-    text: "People like the product, but sign-ups, sales or repeat orders have flattened and you're not sure why.",
+    text: 'People like the product, but the numbers stopped going up a few months ago and nobody can say exactly why.',
     tags: ['Funnel analysis', 'Conversion'],
   },
   {
-    title: "You can't see what's working",
-    text: "Budget goes into ads and content, but you can't say which channel brings customers who stay and pay.",
+    title: "You can't tell what's working",
+    text: "You spend on ads and content every month, but if someone asked which channel brings the customers who stick around, you'd be guessing.",
     tags: ['Attribution', 'Product analytics'],
   },
   {
     title: "You're launching something new",
-    text: 'A new product, a new customer group or a new country. You need to know who to target first and which channels to test.',
+    text: 'Maybe a new product, maybe a new country. Either way, you need to decide who to go after first and where to find them.',
     tags: ['Launches', 'Market entry'],
   },
   {
-    title: 'You want to own your growth',
-    text: "You have a small team and would rather build the skills and systems in-house than rent another agency.",
+    title: "You'd rather build it in-house",
+    text: "Your team is small and you don't want another agency. You want someone to set things up properly and show your people how to run them.",
     tags: ['AI workflows', 'Team training'],
   },
 ];
 
 const steps = [
   {
-    title: 'Measure first.',
-    text: 'Before spending more, I check the tracking and agree what a real customer is: a booking, an activated user, a repeat order. Not a click or a sign-up.',
-    result: 'Clean tracking, a funnel dashboard and one number everyone agrees on.',
+    title: 'Get the numbers right',
+    text: "Most companies I join have tracking that's half broken. I fix that first, and we agree on what counts as a real customer for you, whether that's a booking, an active user or a second order.",
+    result: 'Tracking you can trust and a simple dashboard people actually look at.',
     tags: ['Tracking', 'Funnel analytics'],
   },
   {
-    title: 'Fix the weakest step.',
-    text: "The funnel shows where people drop out, so that's where the first experiments go. Tests are ranked by likely payback, and what doesn't pay back stops.",
-    result: 'A ranked test plan and results you can see every week.',
+    title: 'Fix the biggest drop-off',
+    text: "Once you can see the funnel, it's usually obvious where people give up. I start testing there, and I drop anything that isn't paying for itself.",
+    result: "A short list of tests and a weekly update on how they're doing.",
     tags: ['Conversion', 'Channel tests'],
   },
   {
-    title: 'Automate what works.',
-    text: 'Lead research, outreach drafts, reports and lifecycle messages run on AI workflows, with a person approving anything that gets sent.',
-    result: 'Systems your team owns and runs after the project ends.',
+    title: 'Automate the repetitive work',
+    text: 'Lead research, first drafts of outreach, weekly reports and onboarding emails can mostly run with AI. A person still checks anything before it goes out.',
+    result: 'Workflows your team can run without me.',
     tags: ['AI automation', 'Lifecycle', 'CRM'],
   },
 ];
 
 const results = [
-  { value: '~3.8x', label: 'new users a month, April to June 2026,', client: 'Meetball', href: '/case-studies/meetball/' },
+  { value: '~30k', label: 'monthly active users,', client: 'Crawler', href: '/case-studies/crawler/' },
   { value: '#1', label: 'in Education on the App Store,', client: 'Uni Compare', href: '/case-studies/uni-compare/' },
   { value: '£1.12', label: 'cost per install, down from £3.28,', client: 'Uni Compare', href: '/case-studies/uni-compare/' },
   { value: '+43%', label: 'registrations year on year,', client: 'Uni Compare', href: '/case-studies/uni-compare/' },
@@ -85,18 +85,18 @@ const offers = [
   {
     label: 'Start here',
     title: 'Growth diagnostic',
-    text: 'Tracking check, funnel review, and the three things to stop, start and test first. A written plan and one working session.',
+    text: "I go through your tracking, funnel and channels and tell you what I'd stop, what I'd keep and what I'd test next. You get it in writing, and we go through it together on a call.",
   },
   {
     label: 'Flagship',
     flagship: true,
     title: 'Growth system build',
-    text: 'I find where your product loses customers, fix the biggest leaks, and automate what works: tracking, lifecycle messages, outreach and reporting, with AI doing the heavy lifting. Works for a new product, audience or country too. Ends with results and a 90-day plan.',
+    text: "The main project. I find where you're losing customers, fix the worst of it, and set up your tracking, emails, outreach and reporting so they mostly run themselves, using AI where it actually saves time. It works for a launch too, whether that's a new product or a new country. At the end you get the results and a plan for the next 90 days.",
   },
   {
     label: 'After the build',
     title: 'Ongoing growth consultancy',
-    text: 'Part-time, hands-on support once the basics are in place. I run a weekly numbers review with your team, keep experiments and automations moving, and coach the people who will own growth.',
+    text: 'For when the foundations are in and you want someone senior around. I join your team part-time, go through the numbers with you every week, keep the tests and automations going, and help whoever owns growth get better at it.',
   },
 ];
 
@@ -166,12 +166,13 @@ export default function Home({ studies }: HomeProps) {
           {/* Hero */}
           <Container className="pt-16 pb-14 sm:pt-28 sm:pb-20">
             <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight sm:text-6xl">
-              Grow your business without guessing.
+              Find out what&apos;s really driving your growth.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stone-700 sm:text-xl">
-              I help funded startups, scale-ups and established brands find the customers and channels that really pay back, fix the weak
-              spots in the funnel, and set up AI systems that keep growth going after the project ends. Launching in a
-              new country? I&apos;ve done that in five.
+              I&apos;m Ferhan, a growth marketer in Lisbon. I work with funded startups, scale-ups and bigger brands to
+              sort out their tracking, find the channels that pay for themselves, and set up AI tools that keep the work
+              going once I&apos;ve left. I&apos;ve also helped companies launch in five countries, so if you&apos;re
+              expanding, I&apos;ve been there.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href={CALENDLY_URL} target="_blank" rel="noreferrer" className={darkButton}>
@@ -208,7 +209,7 @@ export default function Home({ studies }: HomeProps) {
             <Container className={sectionClass}>
               <Eyebrow>Who this is for</Eyebrow>
               <h2 className="mt-3 max-w-3xl text-2xl font-bold tracking-tight sm:text-3xl">
-                Growth marketing for funded startups, scale-ups and established brands
+                Usually, one of these sounds familiar
               </h2>
               <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
                 {fit.map((f) => (
@@ -229,7 +230,7 @@ export default function Home({ studies }: HomeProps) {
             <Container className={sectionClass}>
               <Eyebrow>How I work</Eyebrow>
               <h2 className="mt-3 max-w-3xl text-2xl font-bold tracking-tight sm:text-3xl">
-                Measure, fix, then automate. In that order.
+                How a project usually goes
               </h2>
               <ol className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
                 {steps.map((s, i) => (
@@ -361,22 +362,21 @@ export default function Home({ studies }: HomeProps) {
                 </div>
                 <div className="space-y-4 text-lg leading-relaxed text-stone-700 md:col-span-3">
                   <p>
-                    I&apos;m Ferhan, a growth marketer based in Lisbon. I&apos;ve spent ten years on both sides: agency
-                    work for global brands like Coca-Cola and Sanofi, and in-house growth as the only marketer at
-                    startups.
+                    I&apos;ve spent ten years in marketing, first at agencies working for brands like Coca-Cola and
+                    Sanofi, then in-house at startups, often as the only marketer on the team.
                   </p>
                   <p>
-                    Most of my roles started the same way: lots of activity, no reliable view of what worked. So I build
-                    the measurement first, then decide what to scale and what to stop.
+                    Almost every job started the same way. Plenty was happening, but nobody could say for sure what was
+                    working. That&apos;s why I always sort out the measurement before deciding what to do more of.
                   </p>
                   <p>
                     I&apos;ve helped grow AI Builders Lisbon, a community of people building with AI, through its events,
-                    and I build my own growth workflows with Claude every day. Before marketing I planned events, and I
-                    still think in-person is one of the most underused channels there is.
+                    and I use Claude every day to build my own growth workflows. Before marketing I planned events, and I
+                    still think meeting people in person is underrated.
                   </p>
                   <p>
-                    I&apos;ve worked in Türkiye, India, the UK, the US and Portugal, so new markets feel familiar. Turkish,
-                    English, some Portuguese and German.
+                    I&apos;ve worked in Türkiye, India, the UK, the US and Portugal, so I&apos;m used to starting from
+                    scratch somewhere new. I speak Turkish and English, plus some Portuguese and German.
                   </p>
                 </div>
               </div>
