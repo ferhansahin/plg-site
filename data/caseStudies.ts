@@ -329,8 +329,7 @@ export const caseStudies: CaseStudy[] = [
     // Wunderman Thompson (Jul 2019 to Feb 2021). Public Daha Daha results (MMA, WARC, Meta) are from 2022
     // onwards, after Ferhan's time, so they are not used as her results.
     slug: 'coca-cola-daha-daha',
-    draft: true,
-    draftReason: 'Ready to publish once Ferhan approves. Add a result section if she shares a number.',
+    draft: false,
     client: 'Coca-Cola',
     clientDescription: "Daha Daha, Coca-Cola's loyalty app in Türkiye",
     headline: 'The growth strategy and measurement behind Daha Daha',
@@ -376,8 +375,7 @@ export const caseStudies: CaseStudy[] = [
     // Draft, 6 Dec 2026. Ferhan: "I was managing the growth and marketing strategy for Buffalo Trace, and
     // localisation". The website rebuild itself was Scene Creative's work (public case study, no results given).
     slug: 'buffalo-trace',
-    draft: true,
-    draftReason: 'Ready to publish once Ferhan approves. Add a result section if she shares a number.',
+    draft: false,
     client: 'Buffalo Trace',
     clientDescription: 'a Kentucky bourbon distillery, part of Sazerac',
     headline: 'Bringing an American bourbon to German drinkers',
