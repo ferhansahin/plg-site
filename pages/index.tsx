@@ -29,8 +29,8 @@ const DESCRIPTION =
 const fit = [
   {
     title: 'You are entering a new market',
-    text: "You're launching in a new country or city and nobody there knows you yet. You need the right first customers, channels and message.",
-    tags: ['Market entry', 'Go-to-market'],
+    text: "You're launching in a new country or city and nobody there knows you yet. You need to know which customers, cities and channels to start with.",
+    tags: ['Market entry', 'Channel strategy'],
   },
   {
     title: "You can't see what's working",
@@ -76,11 +76,11 @@ const offers = [
   },
   {
     title: 'Market entry project',
-    text: 'Pick the first customers and cities, choose the channels, build the target lists, launch the first outreach, and set up the dashboard. Ends with results and a 90-day plan.',
+    text: 'Turn your positioning into results in a new market: choose the cities and channels, build the target lists, run the first outreach and measure what pays back. Ends with results and a 90-day plan.',
   },
   {
     title: 'Ongoing growth consultancy',
-    text: 'Part-time, hands-on support once the basics are in place. I run the weekly growth review with your team, keep experiments moving, and coach the people who will own growth.',
+    text: 'Part-time, hands-on support once the basics are in place. I run a weekly numbers review with your team, keep experiments and automations moving, and coach the people who will own growth.',
   },
 ];
 
