@@ -29,22 +29,22 @@ const DESCRIPTION =
 const fit = [
   {
     title: 'Growth has stalled',
-    text: 'People like the product, but the numbers stopped going up a few months ago and nobody can say exactly why.',
+    text: "The product is good, but the numbers have flattened and nobody can say why. I find out, and fix the step that's costing you the most.",
     tags: ['Funnel analysis', 'Conversion'],
   },
   {
     title: "You can't tell what's working",
-    text: "You spend on ads and content every month, but if someone asked which channel brings the customers who stick around, you'd be guessing.",
+    text: "You spend every month, but can't say which channel brings the customers who stay. I'll tell you, with numbers you can trust.",
     tags: ['Attribution', 'Product analytics'],
   },
   {
     title: "You're launching something new",
-    text: 'Maybe a new product, maybe a new country. Either way, you need to decide who to go after first and where to find them.',
+    text: "A new product or a new country. I've launched in five, so I know where to start and what to skip.",
     tags: ['Launches', 'Market entry'],
   },
   {
     title: "You'd rather build it in-house",
-    text: "Your team is small and you don't want another agency. You want someone to set things up properly and show your people how to run them.",
+    text: "You don't want another agency. I set it up properly, then hand it over to your team.",
     tags: ['AI workflows', 'Team training'],
   },
 ];
@@ -52,19 +52,19 @@ const fit = [
 const steps = [
   {
     title: 'Get the numbers right',
-    text: "Most companies I join have tracking that's half broken. I fix that first, and we agree on what counts as a real customer for you, whether that's a booking, an active user or a second order.",
+    text: "Most tracking I inherit is half broken. I fix it first, and we agree what a real customer is for you: a booking, an active user, a second order.",
     result: 'Tracking you can trust and a simple dashboard people actually look at.',
     tags: ['Tracking', 'Funnel analytics'],
   },
   {
-    title: 'Fix the biggest drop-off',
-    text: "Once you can see the funnel, it's usually obvious where people give up. I start testing there, and I drop anything that isn't paying for itself.",
+    title: 'Fix what costs you most',
+    text: "The funnel shows where people give up. I test there first, and anything that doesn't pay for itself gets cut.",
     result: "A short list of tests and a weekly update on how they're doing.",
     tags: ['Conversion', 'Channel tests'],
   },
   {
-    title: 'Automate the repetitive work',
-    text: 'Lead research, first drafts of outreach, weekly reports and onboarding emails can mostly run with AI. A person still checks anything before it goes out.',
+    title: 'Automate the rest',
+    text: "Lead generation that knows who your buyers are, and messages that win back the users you're losing. AI does the repetitive work, and a person approves anything that goes out.",
     result: 'Workflows your team can run without me.',
     tags: ['AI automation', 'Lifecycle', 'CRM'],
   },
@@ -85,18 +85,18 @@ const offers = [
   {
     label: 'Start here',
     title: 'Growth diagnostic',
-    text: "I go through your tracking, funnel and channels and tell you what I'd stop, what I'd keep and what I'd test next. You get it in writing, and we go through it together on a call.",
+    text: "I go through your tracking, funnel and channels and tell you straight what to stop, what to keep and what to test next. In writing, then on a call.",
   },
   {
     label: 'Flagship',
     flagship: true,
     title: 'Growth system build',
-    text: "The main project. I find where you're losing customers, fix the worst of it, and set up your tracking, emails, outreach and reporting so they mostly run themselves, using AI where it actually saves time. It works for a launch too, whether that's a new product or a new country. At the end you get the results and a plan for the next 90 days.",
+    text: "The main project. I find where you're losing customers, fix the worst of it, and set up your tracking, outreach, emails and reporting so they keep running, with AI where it actually saves time. Works for launches too. You get the results and a plan for the next 90 days.",
   },
   {
     label: 'After the build',
     title: 'Ongoing growth consultancy',
-    text: 'For when the foundations are in and you want someone senior around. I join your team part-time, go through the numbers with you every week, keep the tests and automations going, and help whoever owns growth get better at it.',
+    text: 'Senior growth help, part-time. I go through the numbers with your team every week, keep the tests and automations moving, and make whoever owns growth better at it.',
   },
 ];
 
@@ -166,13 +166,12 @@ export default function Home({ studies }: HomeProps) {
           {/* Hero */}
           <Container className="pt-16 pb-14 sm:pt-28 sm:pb-20">
             <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight sm:text-6xl">
-              Find out what&apos;s really driving your growth.
+              I get people to sign up, come back and pay.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stone-700 sm:text-xl">
-              I&apos;m Ferhan, a growth marketer in Lisbon. I work with funded startups, scale-ups and bigger brands to
-              sort out their tracking, find the channels that pay for themselves, and set up AI tools that keep the work
-              going once I&apos;ve left. I&apos;ve also helped companies launch in five countries, so if you&apos;re
-              expanding, I&apos;ve been there.
+              I&apos;m Ferhan, a growth lead based in Lisbon. For 10+ years I&apos;ve done this for some of the
+              world&apos;s biggest brands and for fast-growing startups across the US and Europe. Then I prove it in the
+              numbers, and set up AI that keeps it working after I&apos;ve gone.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href={CALENDLY_URL} target="_blank" rel="noreferrer" className={darkButton}>
@@ -200,7 +199,7 @@ export default function Home({ studies }: HomeProps) {
               ))}
             </dl>
             <p className="mt-8 text-sm text-stone-600">
-              Worked with Coca-Cola, Sanofi, Pfizer, Leica, Peugeot and 80+ startups and agencies.
+              Coca-Cola, Renault, Peugeot, Sanofi, Pfizer, Leica and 80+ startups and agencies.
             </p>
           </Container>
 
@@ -209,7 +208,7 @@ export default function Home({ studies }: HomeProps) {
             <Container className={sectionClass}>
               <Eyebrow>Who this is for</Eyebrow>
               <h2 className="mt-3 max-w-3xl text-2xl font-bold tracking-tight sm:text-3xl">
-                Usually, one of these sounds familiar
+                Who I work best with
               </h2>
               <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
                 {fit.map((f) => (
@@ -230,7 +229,7 @@ export default function Home({ studies }: HomeProps) {
             <Container className={sectionClass}>
               <Eyebrow>How I work</Eyebrow>
               <h2 className="mt-3 max-w-3xl text-2xl font-bold tracking-tight sm:text-3xl">
-                How a project usually goes
+                How I work
               </h2>
               <ol className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
                 {steps.map((s, i) => (
@@ -362,12 +361,12 @@ export default function Home({ studies }: HomeProps) {
                 </div>
                 <div className="space-y-4 text-lg leading-relaxed text-stone-700 md:col-span-3">
                   <p>
-                    I&apos;ve spent ten years in marketing, first at agencies working for brands like Coca-Cola and
+                    I&apos;ve spent 10+ years in growth, first at agencies for brands like Coca-Cola, Renault and
                     Sanofi, then in-house at startups, often as the only marketer on the team.
                   </p>
                   <p>
-                    Almost every job started the same way. Plenty was happening, but nobody could say for sure what was
-                    working. That&apos;s why I always sort out the measurement before deciding what to do more of.
+                    My job has always been simple: get people to sign up, come back and pay, and prove it in the
+                    numbers. That&apos;s why I sort out the measurement before anything else.
                   </p>
                   <p>
                     I&apos;ve helped grow AI Builders Lisbon, a community of people building with AI, through its events,
@@ -377,6 +376,10 @@ export default function Home({ studies }: HomeProps) {
                   <p>
                     I&apos;ve worked in Türkiye, India, the UK, the US and Portugal, so I&apos;m used to starting from
                     scratch somewhere new. I speak Turkish and English, plus some Portuguese and German.
+                  </p>
+                  <p>
+                    For bigger data and AI projects, I team up with Jambo Labs, a data and AI studio from London and
+                    Paris. They get your data ready for AI, and I turn it into growth.
                   </p>
                 </div>
               </div>

@@ -6,11 +6,11 @@ import { CALENDLY_URL, CONTACT_EMAIL, CONTACT_LINKEDIN } from '../data/site';
 export const BookCallCta: React.FC<{ id?: string }> = ({ id }) => (
   <section id={id} className="scroll-mt-24 rounded-3xl bg-stone-900 px-6 py-12 text-white sm:px-12 sm:py-16">
     <h2 className="max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
-      Not sure what&apos;s working? Let&apos;s talk.
+      Want more customers, better retention, or AI that actually delivers?
     </h2>
     <p className="mt-4 max-w-2xl text-lg leading-relaxed text-stone-300">
-      Book a 30-minute call. I&apos;ll tell you at least one thing I&apos;d stop and one thing I&apos;d test,
-      whether or not we end up working together.
+      Book 30 minutes. I&apos;ll tell you at least one thing I&apos;d stop and one thing I&apos;d test, whether
+      or not we work together. And if you&apos;re in Lisbon, the coffee&apos;s on me.
     </p>
     <div className="mt-8 flex flex-wrap items-center gap-3">
       <a
