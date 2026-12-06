@@ -274,14 +274,17 @@ export default function Home({ studies }: HomeProps) {
             <Container className={sectionClass}>
               <Eyebrow as="h2">About</Eyebrow>
               <div className="mt-6 grid grid-cols-1 items-start gap-8 md:grid-cols-5 md:gap-12">
-                <div className="mx-auto w-full max-w-xs md:order-last md:col-span-2 md:max-w-none">
-                  <Image
-                    src="/ferhan-sahin.jpg"
-                    alt="Ferhan Sahin, standing with arms crossed on a conference stage"
-                    width={800}
-                    height={1000}
-                    className="aspect-[4/5] w-full rounded-2xl object-cover object-top"
-                  />
+                <div className="mx-auto w-full max-w-md md:order-last md:col-span-2 md:max-w-none">
+                  <figure>
+                    <Image
+                      src="/ferhan-sahin-speaking.jpg"
+                      alt="Ferhan Sahin speaking to an audience at AI Builders Lisbon, with her talk slide on screen"
+                      width={900}
+                      height={600}
+                      className="aspect-[3/2] w-full rounded-2xl object-cover"
+                    />
+                    <figcaption className="mt-2 text-sm text-stone-600">Speaking at AI Builders Lisbon</figcaption>
+                  </figure>
                 </div>
                 <div className="space-y-4 text-lg leading-relaxed text-stone-700 md:col-span-3">
                   <p>
