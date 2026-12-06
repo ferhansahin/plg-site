@@ -7,7 +7,7 @@ import { SiteFooter } from '../components/SiteFooter';
 import { CONTACT_EMAIL, OG_IMAGE, SITE_URL } from '../data/site';
 
 // DRAFT privacy text, written from what the site actually loads today.
-// [TO CONFIRM] Ferhan to check before this goes live, especially the Grona line.
+// [TO CONFIRM] what Grona collects, before this goes live.
 const TITLE = 'Privacy | Ferhan Sahin';
 const DESCRIPTION = 'What this website collects, and how to get in touch about your data.';
 const URL = `${SITE_URL}/privacy/`;
@@ -39,7 +39,7 @@ export default function Privacy() {
             <Eyebrow>Privacy</Eyebrow>
             <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">Privacy</h1>
             <div className="mt-8 max-w-3xl space-y-8 leading-relaxed text-gray-700">
-              <p className="text-sm text-gray-600">Last updated: [TO CONFIRM: date]</p>
+              <p className="text-sm text-gray-600">Last updated: 6 December 2026</p>
               <section>
                 <h2 className="text-xl font-bold text-gray-900">Who runs this site</h2>
                 <p className="mt-2">

@@ -214,6 +214,18 @@ export default function CaseStudyPage({ study, prev, next }: Props) {
                 </section>
               ))}
 
+              {study.testimonial && (
+                <figure className="mt-12 rounded-2xl border border-gray-200 bg-white p-6">
+                  <blockquote className="text-lg leading-relaxed text-gray-800">
+                    &ldquo;{study.testimonial.quote}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-4 text-sm text-gray-600">
+                    <span className="font-semibold text-gray-900">{study.testimonial.name}</span>,{' '}
+                    {study.testimonial.role}, {study.testimonial.company}
+                  </figcaption>
+                </figure>
+              )}
+
               {study.tools.length > 0 && (
                 <section className="mt-12">
                   <h2 className="text-2xl font-bold text-gray-900">Tools</h2>

@@ -12,7 +12,7 @@ import { CaseStudyCard } from '../components/CaseStudyCard';
 import { BookCallCta } from '../components/BookCallCta';
 import { visibleCaseStudies, type CaseStudy } from '../data/caseStudies';
 import {
-  BRANDS,
+  BRAND_GROUPS,
   CALENDLY_URL,
   CONTACT_EMAIL,
   CONTACT_LINKEDIN,
@@ -235,17 +235,24 @@ export default function Home({ studies }: HomeProps) {
             </Section>
           )}
 
-          {/* Brands. [TO CONFIRM] grouping, so shown as one list for now. */}
+          {/* Brands */}
           <Section id="brands">
             <Container className={sectionClass}>
               <Eyebrow as="h2">Brands I&apos;ve worked with</Eyebrow>
-              <ul className="mt-6 flex flex-wrap gap-2">
-                {BRANDS.map((b) => (
-                  <li key={b} className="rounded-full border border-gray-200 px-3 py-1 text-sm text-gray-600">
-                    {b}
-                  </li>
+              <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-2">
+                {BRAND_GROUPS.map((g) => (
+                  <div key={g.label}>
+                    <h3 className="text-sm font-semibold text-gray-900">{g.label}</h3>
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {g.brands.map((b) => (
+                        <li key={b} className="rounded-full border border-gray-200 px-3 py-1 text-sm text-gray-600">
+                          {b}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-              </ul>
+              </div>
               <p className="mt-6 text-sm text-gray-600">…and 80+ startups, agencies and founder-led brands.</p>
             </Container>
           </Section>

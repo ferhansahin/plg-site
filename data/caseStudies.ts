@@ -55,6 +55,7 @@ export interface CaseStudy {
   tools: string[];
   // Awards and other recognition, shown as tags.
   recognition?: string[];
+  testimonial?: { quote: string; name: string; role: string; company: string };
   sources?: { label: string; url: string }[];
 }
 
@@ -62,10 +63,8 @@ export const caseStudies: CaseStudy[] = [
   {
     // Source: website rebuild brief, 6 Dec 2026.
     slug: 'meetball',
-    draft: true,
-    // Numbers approved for publishing (brief, 6 Dec 2026).
-    draftReason:
-      'Still has [TO CONFIRM] lines: the "about 2 hours" claim (card and approach), which Claude skills, the number of messages live, and the event series.',
+    // Numbers approved and [TO CONFIRM] lines confirmed by Ferhan, 6 Dec 2026.
+    draft: false,
     client: 'Meetball',
     clientDescription: 'an early-stage networking and community platform (Lisbon)',
     headline: 'An AI-native lifecycle programme, built from zero',
@@ -74,7 +73,7 @@ export const caseStudies: CaseStudy[] = [
       'How I built onboarding, activation and retention journeys for a community app, with Claude, from strategy to live templates.',
     cardTitle: 'an AI-native lifecycle programme, built from zero',
     cardText:
-      'Head of Growth. Onboarding, activation and retention journeys across email, push and in-app for three user types, drafted with Claude in about 2 hours [TO CONFIRM] and built into a pipeline from strategy to live template. New users grew from 887 to 3,401 a month between April and June 2026.',
+      'Head of Growth. Onboarding, activation and retention journeys across email, push and in-app for three user types, drafted with Claude in about 2 hours and built into a pipeline from strategy to live template. New users grew from 887 to 3,401 a month between April and June 2026.',
     when: 'Nov 2025 to Jun 2026',
     role: 'Head of Growth, the only marketer',
     scope: 'Lifecycle strategy, email and notification programme, tracking and funnel dashboard',
@@ -105,7 +104,7 @@ export const caseStudies: CaseStudy[] = [
               },
               {
                 lead: 'Strategy in hours, not weeks.',
-                text: "Using Claude with Meetball's product context, I drafted the full lifecycle strategy (onboarding, activation and retention, for each user type) and the first version of the email and notification map in about 2 hours. [TO CONFIRM]",
+                text: "Using Claude with Meetball's product context, I drafted the full lifecycle strategy (onboarding, activation and retention, for each user type) and the first version of the email and notification map in about 2 hours.",
               },
               {
                 lead: 'One register for every message.',
@@ -113,7 +112,7 @@ export const caseStudies: CaseStudy[] = [
               },
               {
                 lead: 'An AI-native pipeline, from idea to live template.',
-                text: 'I turned the process into a set of Claude skills, so each step is repeatable: [TO CONFIRM which]',
+                text: 'I turned the process into a set of Claude skills, so each step is repeatable:',
                 items: [
                   'notification strategy and brainstorming, mapped to the user journey',
                   'the register, checked for well-formed triggers and channel choice',
@@ -144,7 +143,7 @@ export const caseStudies: CaseStudy[] = [
             type: 'ul',
             items: [
               'Ten journeys: welcome and profile completion, first action, the core "I can help" loop and conversation recovery, post lifecycle, Space activation for members and for hosts, conference activation, event preparation for hosts, "post for someone", and re-engagement at 14 and 30 days.',
-              'About 30 messages: across email, push and in-app, prioritised P1 to P4 against launch, so the core activation moments shipped first. [TO CONFIRM: number live at the end]',
+              '**About 30 messages** across email, push and in-app, prioritised P1 to P4 against launch, so the core activation moments shipped first.',
               'An event series for Startup World Cup: pre-event, event day, inactive attendee, post-event and feedback.',
             ],
           },
@@ -181,7 +180,7 @@ export const caseStudies: CaseStudy[] = [
             items: [
               'Fix the sign-up journey first: the biggest drop.',
               'Measure 7-day and 30-day return rates by cohort, before and after the activation emails.',
-              'Run the event series at the next conference. [TO CONFIRM]',
+              'Run the event series at the next conference.',
             ],
           },
         ],
@@ -249,6 +248,14 @@ export const caseStudies: CaseStudy[] = [
       'Creator UGC',
       'App install and registration tracking',
     ],
+    // Caroline's 2023 campaign confirmed as this one by Ferhan, 6 Dec 2026.
+    testimonial: {
+      quote:
+        "She was pivotal in working with our paid social team to drive forward award nominated activity for a [client's] peak campaign in 2023.",
+      name: 'Caroline Constable',
+      role: 'Head of Client Services',
+      company: '360 OM',
+    },
     recognition: [
       'Paid Social Media Campaign of the Year',
       'Best Use of TikTok',
@@ -268,8 +275,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     // Source: "Selected work" PDF (Dec 2026) and website rebuild brief (6 Dec 2026).
-    // [TO CONFIRM] before adding: a before and after number, and that Osmos
-    // is happy to be named on the page.
+    // Osmos confirmed OK to name by Ferhan, 6 Dec 2026.
+    // Still open: a before and after number, if one is available.
     slug: 'crawler',
     draft: false,
     client: 'Crawler',
@@ -279,7 +286,7 @@ export const caseStudies: CaseStudy[] = [
       'After relaunching, Crawler needed people to keep coming back and actually use deals in bars, not just download the app.',
     cardTitle: 'nightlife app, New York',
     cardText:
-      'Growth marketing. Event tracking, drop-off analysis and a daily score card for an app with nearly 30,000 monthly users.',
+      'Growth marketing, with Osmos. Event tracking, drop-off analysis and a daily score card for an app with nearly 30,000 monthly users.',
     when: '2026',
     role: 'Growth Marketing Manager',
     metrics: [{ value: '~30k', label: 'monthly users' }],

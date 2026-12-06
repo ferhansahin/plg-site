@@ -7,15 +7,27 @@ export const CONTACT_WHATSAPP = 'http://wa.me/351938284428';
 export const CALENDLY_URL = 'https://calendly.com/ferhanthenomad/30min';
 export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
-// Brand names shown on the homepage, from the 6 Dec 2026 brief.
-// [TO CONFIRM] grouping, so they are shown as one list for now.
-export const BRANDS: string[] = [
-  'Coca-Cola', 'Sanofi', 'Pfizer', 'Timberland', 'Peugeot', 'Renault', 'HP', 'Autodesk',
-  "Levi's", 'Dockers', 'Calvin Klein', 'Ferrero', 'Heinz',
-  'Uni Compare', 'Crawler', 'EzFill', 'Leica', 'Vexo', 'Malibu Financial',
-  'Nebim', 'Solita', 'Genesys', 'Otokar',
-  'Kahve Dünyası', 'Sütaş', 'Uludağ', 'Şölen', 'Yargıcı', 'Paşabahçe', 'Petrol Ofisi',
-  'MNG Kargo', 'Vakıfbank', 'Odeabank', 'NN Hayat',
+// Brand groups shown on the homepage (6 Dec 2026 brief, confirmed by Ferhan).
+export const BRAND_GROUPS: { label: string; brands: string[] }[] = [
+  {
+    label: 'Global brands, agency side',
+    brands: [
+      'Coca-Cola', 'Sanofi', 'Pfizer', 'Timberland', 'Peugeot', 'Renault', 'HP', 'Autodesk',
+      "Levi's", 'Dockers', 'Calvin Klein', 'Ferrero', 'Heinz',
+    ],
+  },
+  {
+    label: 'Startups and consumer apps',
+    brands: ['Uni Compare', 'Crawler', 'EzFill', 'Leica', 'Vexo', 'Malibu Financial'],
+  },
+  { label: 'B2B and technology', brands: ['Nebim', 'Solita', 'Genesys', 'Otokar'] },
+  {
+    label: 'Türkiye',
+    brands: [
+      'Kahve Dünyası', 'Sütaş', 'Uludağ', 'Şölen', 'Yargıcı', 'Paşabahçe', 'Petrol Ofisi',
+      'MNG Kargo', 'Vakıfbank', 'Odeabank', 'NN Hayat',
+    ],
+  },
 ];
 
 // From LinkedIn recommendations (6 Dec 2026 brief). Short excerpts, wording unchanged.
