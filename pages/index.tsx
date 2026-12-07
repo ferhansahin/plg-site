@@ -237,29 +237,39 @@ export default function Home({ studies }: HomeProps) {
                   </Link>
                 </div>
               </div>
-              <div className="lg:col-span-5">
-                <div className="flex items-start gap-4 rounded-3xl border border-stone-200 bg-white p-6 shadow-lg sm:p-8">
+              <figure className="relative lg:col-span-5">
+                <div className="relative">
+                  <Image
+                    src="/ferhan-sahin-hackathon-judge.jpg"
+                    alt="Ferhan Sahin on stage with the other judges at Grona's Growth Marketing Hackathon at 42 Lisboa"
+                    width={1200}
+                    height={900}
+                    priority
+                    className="aspect-[4/3] w-full rounded-3xl object-cover shadow-sm"
+                  />
+                  <span className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-stone-900 shadow-sm">
+                    Hackathon judge and mentor, Lisbon 2026
+                  </span>
+                </div>
+                <figcaption className="mt-4 flex items-start gap-3 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
                   <Award
-                    className="h-10 w-10 flex-none text-orange-700"
+                    className="mt-0.5 h-6 w-6 flex-none text-orange-700"
                     aria-hidden="true"
                   />
-                  <p className="text-base leading-snug text-stone-700">
-                    <span className="block text-xl font-bold text-stone-900">
+                  <span className="text-sm leading-snug text-stone-700">
+                    <span className="block font-semibold text-stone-900">
                       2× winner, UK Digital Excellence Awards
                     </span>
-                    <span className="mt-2 block">
-                      Best Use of TikTok and Paid Social Campaign of the Year,
-                      for{" "}
-                      <Link
-                        href="/case-studies/uni-compare/"
-                        className="font-medium text-orange-700 underline underline-offset-4"
-                      >
-                        Uni Compare
-                      </Link>
-                    </span>
-                  </p>
-                </div>
-              </div>
+                    Best Use of TikTok and Paid Social Campaign of the Year, for{" "}
+                    <Link
+                      href="/case-studies/uni-compare/"
+                      className="font-medium text-orange-700 underline underline-offset-4"
+                    >
+                      Uni Compare
+                    </Link>
+                  </span>
+                </figcaption>
+              </figure>
             </div>
             <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-stone-200 pt-8 lg:grid-cols-4">
               {results.map((r) => (
@@ -525,6 +535,11 @@ export default function Home({ studies }: HomeProps) {
                     Claude every day to build my own growth workflows. Before
                     marketing I planned events, and I still think meeting people
                     in person is underrated.
+                  </p>
+                  <p>
+                    In 2026 I was a judge and mentor at Grona&apos;s Growth
+                    Marketing Hackathon at 42 Lisboa, which kicked off their Web
+                    Summit week.
                   </p>
                   <p>
                     I&apos;ve worked in Türkiye, India, the UK, the US and
