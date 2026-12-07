@@ -243,7 +243,7 @@ const aboutFacts: { icon: LucideIcon; value: string; label: string }[] = [
 // Warm tones from the site palette (cream, orange, stone).
 const QUOTE_TONES = [
   { card: "bg-orange-100", accent: "text-orange-600", avatar: "bg-orange-600", text: "text-stone-900", meta: "text-stone-700", name: "text-stone-900" },
-  { card: "bg-stone-900", accent: "text-orange-400", avatar: "bg-orange-500", text: "text-white", meta: "text-stone-300", name: "text-white" },
+  { card: "bg-[#6b3a22]", accent: "text-orange-300", avatar: "bg-orange-500", text: "text-white", meta: "text-orange-100/80", name: "text-white" },
   { card: "bg-amber-100", accent: "text-amber-600", avatar: "bg-amber-600", text: "text-stone-900", meta: "text-stone-700", name: "text-stone-900" },
   { card: "bg-rose-100", accent: "text-rose-500", avatar: "bg-rose-500", text: "text-stone-900", meta: "text-stone-700", name: "text-stone-900" },
 ];
@@ -500,7 +500,7 @@ export default function Home({ studies }: HomeProps) {
                 {offers.map((o) => (
                   <div
                     key={o.title}
-                    className={`flex flex-col rounded-2xl p-6 shadow-sm ${o.flagship ? "bg-stone-900 text-white" : "border border-stone-200 bg-white"}`}
+                    className={`flex flex-col rounded-2xl p-6 shadow-sm ${o.flagship ? "bg-[#6b3a22] text-white" : "border border-stone-200 bg-white"}`}
                   >
                     <div className="flex items-center justify-between">
                       <p
@@ -515,7 +515,7 @@ export default function Home({ studies }: HomeProps) {
                     </div>
                     <h3 className="mt-2 text-lg font-semibold">{o.title}</h3>
                     <p
-                      className={`mt-3 text-sm leading-relaxed ${o.flagship ? "text-stone-200" : "text-stone-700"}`}
+                      className={`mt-3 text-sm leading-relaxed ${o.flagship ? "text-orange-50/90" : "text-stone-700"}`}
                     >
                       {o.text}
                     </p>
