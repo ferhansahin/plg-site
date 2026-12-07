@@ -57,7 +57,7 @@ export const BRAND_GROUPS: { label: string; brands: string[] }[] = [
   },
   {
     label: 'B2B and technology',
-    brands: ['Nebim', 'Solita', 'Genesys', 'Otokar', 'Transgroom', 'WayCool Foods', 'Kamachi Steel Bars'],
+    brands: ['Nebim', 'Solita', 'Genesys', 'Otokar', 'Transgroom', 'Networkser Group BV', 'WayCool Foods', 'Kamachi Steel Bars'],
   },
 ];
 
