@@ -237,34 +237,29 @@ export default function Home({ studies }: HomeProps) {
                   </Link>
                 </div>
               </div>
-              <figure className="relative lg:col-span-5">
-                <Image
-                  src="/ferhan-sahin-hero.jpg"
-                  alt="Ferhan Sahin smiling with arms crossed on the Centre Stage at Web Summit in Lisbon"
-                  width={800}
-                  height={1000}
-                  priority
-                  className="aspect-[4/3] w-full rounded-3xl object-cover object-top shadow-sm sm:aspect-[4/5]"
-                />
-                <figcaption className="mt-3 flex items-start gap-3 rounded-2xl border border-stone-200 bg-white p-4 shadow-lg sm:absolute sm:-bottom-5 sm:left-6 sm:mt-0 sm:max-w-xs">
+              <div className="lg:col-span-5">
+                <div className="flex items-start gap-4 rounded-3xl border border-stone-200 bg-white p-6 shadow-lg sm:p-8">
                   <Award
-                    className="mt-0.5 h-6 w-6 flex-none text-orange-700"
+                    className="h-10 w-10 flex-none text-orange-700"
                     aria-hidden="true"
                   />
-                  <span className="text-sm leading-snug text-stone-700">
-                    <span className="block font-semibold text-stone-900">
+                  <p className="text-base leading-snug text-stone-700">
+                    <span className="block text-xl font-bold text-stone-900">
                       2× winner, UK Digital Excellence Awards
                     </span>
-                    Best Use of TikTok and Paid Social Campaign of the Year, for{" "}
-                    <Link
-                      href="/case-studies/uni-compare/"
-                      className="font-medium text-orange-700 underline underline-offset-4"
-                    >
-                      Uni Compare
-                    </Link>
-                  </span>
-                </figcaption>
-              </figure>
+                    <span className="mt-2 block">
+                      Best Use of TikTok and Paid Social Campaign of the Year,
+                      for{" "}
+                      <Link
+                        href="/case-studies/uni-compare/"
+                        className="font-medium text-orange-700 underline underline-offset-4"
+                      >
+                        Uni Compare
+                      </Link>
+                    </span>
+                  </p>
+                </div>
+              </div>
             </div>
             <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-stone-200 pt-8 lg:grid-cols-4">
               {results.map((r) => (
@@ -503,8 +498,17 @@ export default function Home({ studies }: HomeProps) {
           <Section id="about">
             <Container className={sectionClass}>
               <Eyebrow as="h2">About</Eyebrow>
-              <div className="mt-6">
-                <div className="max-w-3xl space-y-4 text-lg leading-relaxed text-stone-700">
+              <div className="mt-6 grid grid-cols-1 items-start gap-8 md:grid-cols-5 md:gap-12">
+                <div className="mx-auto w-full max-w-md md:order-last md:col-span-2 md:max-w-none">
+                  <Image
+                    src="/ferhan-sahin-speaking.jpg"
+                    alt="Ferhan Sahin speaking to an audience in Lisbon"
+                    width={900}
+                    height={600}
+                    className="aspect-[3/2] w-full rounded-2xl object-cover"
+                  />
+                </div>
+                <div className="space-y-4 text-lg leading-relaxed text-stone-700 md:col-span-3">
                   <p>
                     I&apos;ve spent 10+ years in growth, first at agencies for
                     brands like Coca-Cola, Renault and Sanofi, then in-house at
