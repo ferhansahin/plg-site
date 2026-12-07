@@ -14,6 +14,7 @@ import { BookCallCta } from '../components/BookCallCta';
 import { visibleCaseStudies, type CaseStudy } from '../data/caseStudies';
 import {
   BRAND_GROUPS,
+  BRAND_LOGOS,
   CALENDLY_URL,
   CONTACT_EMAIL,
   CONTACT_LINKEDIN,
@@ -76,6 +77,8 @@ const results = [
   { value: '£1.12', label: 'cost per install, down from £3.28,', client: 'Uni Compare', href: '/case-studies/uni-compare/' },
   { value: '~3.8x', label: 'new users a month, April to June 2026,', client: 'Meetball', href: '/case-studies/meetball/' },
 ];
+
+const logoNames = new Set(BRAND_LOGOS.map((l) => l.name));
 
 const Tags: React.FC<{ tags: string[] }> = ({ tags }) => (
   <p className="text-xs font-medium uppercase tracking-[0.12em] text-stone-500">{tags.join(' · ')}</p>
@@ -307,12 +310,28 @@ export default function Home({ studies }: HomeProps) {
           <Section id="brands">
             <Container className={sectionClass}>
               <Eyebrow as="h2">Brands I&apos;ve worked with</Eyebrow>
-              <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-2">
+              <ul className="mt-6 grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-6">
+                {BRAND_LOGOS.map((l) => (
+                  <li
+                    key={l.name}
+                    className="flex h-16 items-center justify-center rounded-xl border border-stone-200 bg-white px-3 sm:h-20 sm:px-4"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={l.src}
+                      alt={l.name}
+                      loading="lazy"
+                      className="max-h-7 max-w-full object-contain sm:max-h-9 opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0"
+                    />
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
                 {BRAND_GROUPS.map((g) => (
                   <div key={g.label}>
                     <h3 className="text-sm font-semibold text-stone-900">{g.label}</h3>
                     <ul className="mt-3 flex flex-wrap gap-2">
-                      {g.brands.map((b) => (
+                      {g.brands.filter((b) => !logoNames.has(b)).map((b) => (
                         <li key={b} className="rounded-full border border-stone-200 px-3 py-1 text-sm text-stone-600">
                           {b}
                         </li>

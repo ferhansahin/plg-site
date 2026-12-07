@@ -9,6 +9,28 @@ export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
 // Brand groups shown on the homepage, by type of client (Ferhan, 6 Dec 2026).
 // A shortlist: the rest are covered by "80+ startups, agencies and founder-led brands".
+// Logos shown in the brands section, in display order. Files are in public/logos/, sourced from
+// Wikimedia Commons and Simple Icons. Brands without a logo here appear as text in BRAND_GROUPS.
+export const BRAND_LOGOS: { name: string; src: string }[] = [
+  { name: 'Coca-Cola', src: '/logos/coca-cola.svg' },
+  { name: 'Sanofi', src: '/logos/sanofi.svg' },
+  { name: 'Pfizer', src: '/logos/pfizer.svg' },
+  { name: 'Renault', src: '/logos/renault.svg' },
+  { name: 'Peugeot', src: '/logos/peugeot.svg' },
+  { name: 'Leica', src: '/logos/leica.svg' },
+  { name: 'HP', src: '/logos/hp.svg' },
+  { name: 'Autodesk', src: '/logos/autodesk.svg' },
+  { name: 'Timberland', src: '/logos/timberland.svg' },
+  { name: "Levi's", src: '/logos/levis.svg' },
+  { name: 'Calvin Klein', src: '/logos/calvin-klein.svg' },
+  { name: 'Ferrero', src: '/logos/ferrero.svg' },
+  { name: 'Heinz', src: '/logos/heinz.svg' },
+  { name: 'Vakıfbank', src: '/logos/vakifbank.svg' },
+  { name: 'Odeabank', src: '/logos/odeabank.png' },
+  { name: 'Genesys', src: '/logos/genesys.svg' },
+  { name: 'Otokar', src: '/logos/otokar.svg' },
+];
+
 export const BRAND_GROUPS: { label: string; brands: string[] }[] = [
   {
     label: 'Global and national brands, agency side',
@@ -16,7 +38,7 @@ export const BRAND_GROUPS: { label: string; brands: string[] }[] = [
       'Coca-Cola', 'Sanofi', 'Pfizer', 'Peugeot', 'Renault', 'HP', 'Autodesk',
       "Levi's", 'Dockers', 'Calvin Klein', 'Ferrero', 'Heinz', 'Sazerac', 'Wall Street English',
       'Kahve Dünyası', 'Sütaş', 'Uludağ', 'Şölen', 'Paşabahçe', 'Petrol Ofisi',
-      'MNG Kargo', 'Vakıfbank', 'Odeabank', 'NN Hayat', 'Harmoni Medikal',
+      'MNG Kargo', 'Vakıfbank', 'Odeabank', 'NN Hayat',
     ],
   },
   {
