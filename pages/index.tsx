@@ -19,6 +19,7 @@ import {
   SearchX,
   Target,
   Trophy,
+  User,
   Users,
   Wrench,
   type LucideIcon,
@@ -135,37 +136,53 @@ const results: {
 
 // Small visuals for the results strip. Sizes are drawn to the real numbers.
 const ResultGraphic: React.FC<{ visual: ResultVisual }> = ({ visual }) => {
-  if (visual === "cost" || visual === "growth") {
-    // Two real data points, drawn to scale: £3.28 to £1.12, and 1x to ~3.8x.
-    const down = visual === "cost";
-    const W = 160;
-    const H = 56;
-    const top = 8;
-    const base = H - 6;
-    const yStart = down ? top : base - (base - top) / 3.8;
-    const yEnd = down ? base - (base - top) * (1.12 / 3.28) : top;
-    const x1 = 10;
-    const x2 = W - 10;
-    const id = `fill-${visual}`;
+  if (visual === "cost") {
+    // Coin stacks drawn to scale: £3.28 is about 3x £1.12.
+    const Stack = ({ n, on }: { n: number; on: boolean }) => (
+      <span className="flex flex-col-reverse items-center">
+        {Array.from({ length: n }).map((_, i) => (
+          <span
+            key={i}
+            className={`-mt-1 block h-2.5 w-9 rounded-full border ${on ? "border-orange-700 bg-orange-500" : "border-stone-400 bg-stone-300"}`}
+          />
+        ))}
+      </span>
+    );
     return (
-      <div className="w-full" aria-hidden="true">
-        <div className="flex justify-between text-[11px] font-medium text-stone-500">
-          <span>{down ? "£3.28" : "April"}</span>
-          <span className="text-orange-700">{down ? "£1.12" : "June"}</span>
-        </div>
-        <svg viewBox={`0 0 ${W} ${H}`} className="mt-1 h-14 w-full">
-          <defs>
-            <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#ea580c" stopOpacity="0.25" />
-              <stop offset="100%" stopColor="#ea580c" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <line x1="0" y1={base} x2={W} y2={base} stroke="#e7e5e4" strokeWidth="1" />
-          <path d={`M${x1},${yStart} L${x2},${yEnd} L${x2},${base} L${x1},${base} Z`} fill={`url(#${id})`} />
-          <path d={`M${x1},${yStart} L${x2},${yEnd}`} stroke="#ea580c" strokeWidth="2.5" fill="none" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-          <circle cx={x1} cy={yStart} r="3.5" fill="#a8a29e" />
-          <circle cx={x2} cy={yEnd} r="4" fill="#ea580c" />
-        </svg>
+      <div className="flex items-end gap-4 text-[11px] font-medium" aria-hidden="true">
+        <span className="flex flex-col items-center gap-1 text-stone-500">
+          <Stack n={6} on={false} />
+          <span>£3.28</span>
+        </span>
+        <ArrowRight className="mb-5 h-4 w-4 text-stone-400" />
+        <span className="flex flex-col items-center gap-1 text-orange-700">
+          <Stack n={2} on />
+          <span>£1.12</span>
+        </span>
+      </div>
+    );
+  }
+  if (visual === "growth") {
+    // One person in April, ~3.8 in June (the last one drawn partly).
+    return (
+      <div className="flex items-end gap-2 text-[11px] font-medium sm:gap-3" aria-hidden="true">
+        <span className="flex flex-col items-center gap-1 text-stone-500">
+          <User className="h-6 w-6 text-stone-400" />
+          <span>Apr</span>
+        </span>
+        <ArrowRight className="mb-5 h-4 w-4 text-stone-400" />
+        <span className="flex flex-col items-center gap-1 text-orange-700">
+          <span className="flex">
+            {[1, 1, 1, 0.8].map((o, i) => (
+              <User
+                key={i}
+                className="-ml-1 h-5 w-5 first:ml-0 text-orange-600 sm:h-6 sm:w-6"
+                style={{ opacity: o === 1 ? 1 : 0.45 }}
+              />
+            ))}
+          </span>
+          <span>Jun</span>
+        </span>
       </div>
     );
   }
