@@ -15,6 +15,7 @@ import {
   MapPin,
   RefreshCw,
   Rocket,
+  Quote,
   Search,
   SearchX,
   Target,
@@ -237,6 +238,13 @@ const aboutFacts: { icon: LucideIcon; value: string; label: string }[] = [
   { icon: Award, value: "2× winner", label: "UK Digital Excellence Awards" },
   { icon: Languages, value: "4 languages", label: "Turkish, English, some Portuguese and German" },
   { icon: MapPin, value: "Lisbon", label: "working across Europe and the US" },
+];
+
+const QUOTE_TONES = [
+  { card: "bg-orange-100", accent: "text-orange-600", avatar: "bg-orange-600" },
+  { card: "bg-sky-100", accent: "text-sky-600", avatar: "bg-sky-600" },
+  { card: "bg-emerald-100", accent: "text-emerald-600", avatar: "bg-emerald-600" },
+  { card: "bg-violet-100", accent: "text-violet-600", avatar: "bg-violet-600" },
 ];
 
 const sectionClass = "py-14 sm:py-20 border-t border-stone-100";
@@ -609,23 +617,43 @@ export default function Home({ studies }: HomeProps) {
               <Container className={sectionClass}>
                 <Eyebrow as="h2">What clients and colleagues say</Eyebrow>
                 <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-                  {TESTIMONIALS.map((t) => (
-                    <figure
-                      key={t.name}
-                      className="rounded-2xl border border-stone-200 bg-white p-6"
-                    >
-                      <blockquote className="text-lg leading-relaxed text-stone-800">
-                        &ldquo;{t.quote}&rdquo;
-                      </blockquote>
-                      <figcaption className="mt-4 text-sm text-stone-600">
-                        <span className="font-semibold text-stone-900">
-                          {t.name}
-                        </span>
-                        , {t.role}, {t.company}
-                        {t.relation ? ` (${t.relation})` : ""}
-                      </figcaption>
-                    </figure>
-                  ))}
+                  {TESTIMONIALS.map((t, i) => {
+                    const tone = QUOTE_TONES[i % QUOTE_TONES.length];
+                    const initials = t.name
+                      .split(" ")
+                      .map((w) => w[0])
+                      .join("")
+                      .slice(0, 2);
+                    return (
+                      <figure
+                        key={t.name}
+                        className={`relative flex flex-col rounded-2xl p-6 sm:p-8 ${tone.card}`}
+                      >
+                        <Quote
+                          className={`h-8 w-8 ${tone.accent}`}
+                          aria-hidden="true"
+                        />
+                        <blockquote className="mt-3 flex-1 text-lg leading-relaxed text-stone-900">
+                          {t.quote}
+                        </blockquote>
+                        <figcaption className="mt-6 flex items-center gap-3 text-sm text-stone-700">
+                          <span
+                            className={`inline-flex h-10 w-10 flex-none items-center justify-center rounded-full text-sm font-bold text-white ${tone.avatar}`}
+                            aria-hidden="true"
+                          >
+                            {initials}
+                          </span>
+                          <span>
+                            <span className="block font-semibold text-stone-900">
+                              {t.name}
+                            </span>
+                            {t.role}, {t.company}
+                            {t.relation ? ` (${t.relation})` : ""}
+                          </span>
+                        </figcaption>
+                      </figure>
+                    );
+                  })}
                 </div>
               </Container>
             </Section>
