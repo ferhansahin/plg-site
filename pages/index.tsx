@@ -240,7 +240,7 @@ export default function Home({ studies }: HomeProps) {
               <figure className="relative lg:col-span-5">
                 <Image
                   src="/ferhan-sahin-hero.jpg"
-                  alt="Ferhan Sahin speaking to an audience at AI Builders Lisbon, with her talk slide on screen"
+                  alt="Ferhan Sahin smiling with arms crossed on the Centre Stage at Web Summit in Lisbon"
                   width={800}
                   height={1000}
                   priority
