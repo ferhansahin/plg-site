@@ -241,11 +241,12 @@ const aboutFacts: { icon: LucideIcon; value: string; label: string }[] = [
 ];
 
 // Warm tones from the site palette (cream, orange, stone).
+// Light green, dark red and burgundy tones (Ferhan, 7 Dec 2026).
 const QUOTE_TONES = [
-  { card: "bg-[#f6dccb]", accent: "text-[#c2541f]", avatar: "bg-[#c2541f]", text: "text-stone-900", meta: "text-stone-700", name: "text-stone-900" },
-  { card: "bg-[#b4532a]", accent: "text-orange-200", avatar: "bg-[#6b3a22]", text: "text-white", meta: "text-orange-100/85", name: "text-white" },
-  { card: "bg-[#e4e6d3]", accent: "text-[#6b7a3c]", avatar: "bg-[#6b7a3c]", text: "text-stone-900", meta: "text-stone-700", name: "text-stone-900" },
-  { card: "bg-[#efe1c6]", accent: "text-[#9a6a2c]", avatar: "bg-[#9a6a2c]", text: "text-stone-900", meta: "text-stone-700", name: "text-stone-900" },
+  { card: "bg-[#dfeadb]", accent: "text-[#3d6b45]", avatar: "bg-[#3d6b45]", text: "text-stone-900", meta: "text-stone-700", name: "text-stone-900" },
+  { card: "bg-[#f3dad6]", accent: "text-[#9b2c2c]", avatar: "bg-[#9b2c2c]", text: "text-stone-900", meta: "text-stone-700", name: "text-stone-900" },
+  { card: "bg-[#ecd8e0]", accent: "text-[#7a1f3d]", avatar: "bg-[#7a1f3d]", text: "text-stone-900", meta: "text-stone-700", name: "text-stone-900" },
+  { card: "bg-[#e7e9d4]", accent: "text-[#5d6b2f]", avatar: "bg-[#5d6b2f]", text: "text-stone-900", meta: "text-stone-700", name: "text-stone-900" },
 ];
 
 const sectionClass = "py-14 sm:py-20 border-t border-stone-100";
