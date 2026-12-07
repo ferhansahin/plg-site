@@ -135,31 +135,37 @@ const results: {
 
 // Small visuals for the results strip. Sizes are drawn to the real numbers.
 const ResultGraphic: React.FC<{ visual: ResultVisual }> = ({ visual }) => {
-  if (visual === "cost") {
+  if (visual === "cost" || visual === "growth") {
+    // Two real data points, drawn to scale: £3.28 to £1.12, and 1x to ~3.8x.
+    const down = visual === "cost";
+    const W = 160;
+    const H = 56;
+    const top = 8;
+    const base = H - 6;
+    const yStart = down ? top : base - (base - top) / 3.8;
+    const yEnd = down ? base - (base - top) * (1.12 / 3.28) : top;
+    const x1 = 10;
+    const x2 = W - 10;
+    const id = `fill-${visual}`;
     return (
-      <div className="w-full space-y-1.5 text-[11px] font-medium text-stone-500" aria-hidden="true">
-        <div>
-          <span className="flex justify-between"><span>Before</span><span>£3.28</span></span>
-          <span className="mt-0.5 block h-2 rounded-full bg-stone-300" />
+      <div className="w-full" aria-hidden="true">
+        <div className="flex justify-between text-[11px] font-medium text-stone-500">
+          <span>{down ? "£3.28" : "April"}</span>
+          <span className="text-orange-700">{down ? "£1.12" : "June"}</span>
         </div>
-        <div>
-          <span className="flex justify-between text-orange-700"><span>After</span><span>£1.12</span></span>
-          <span className="mt-0.5 block h-2 rounded-full bg-orange-600" style={{ width: "34%" }} />
-        </div>
-      </div>
-    );
-  }
-  if (visual === "growth") {
-    return (
-      <div className="flex h-14 items-end gap-3 text-[11px] font-medium text-stone-500" aria-hidden="true">
-        <div className="flex flex-col items-center gap-1">
-          <span className="w-7 rounded-t-md bg-stone-300" style={{ height: "11px" }} />
-          <span>Apr</span>
-        </div>
-        <div className="flex flex-col items-center gap-1">
-          <span className="w-7 rounded-t-md bg-orange-600" style={{ height: "40px" }} />
-          <span>Jun</span>
-        </div>
+        <svg viewBox={`0 0 ${W} ${H}`} className="mt-1 h-14 w-full">
+          <defs>
+            <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#ea580c" stopOpacity="0.25" />
+              <stop offset="100%" stopColor="#ea580c" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <line x1="0" y1={base} x2={W} y2={base} stroke="#e7e5e4" strokeWidth="1" />
+          <path d={`M${x1},${yStart} L${x2},${yEnd} L${x2},${base} L${x1},${base} Z`} fill={`url(#${id})`} />
+          <path d={`M${x1},${yStart} L${x2},${yEnd}`} stroke="#ea580c" strokeWidth="2.5" fill="none" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          <circle cx={x1} cy={yStart} r="3.5" fill="#a8a29e" />
+          <circle cx={x2} cy={yEnd} r="4" fill="#ea580c" />
+        </svg>
       </div>
     );
   }
