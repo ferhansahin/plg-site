@@ -240,11 +240,12 @@ const aboutFacts: { icon: LucideIcon; value: string; label: string }[] = [
   { icon: MapPin, value: "Lisbon", label: "working across Europe and the US" },
 ];
 
+// Warm tones from the site palette (cream, orange, stone).
 const QUOTE_TONES = [
-  { card: "bg-orange-100", accent: "text-orange-600", avatar: "bg-orange-600" },
-  { card: "bg-sky-100", accent: "text-sky-600", avatar: "bg-sky-600" },
-  { card: "bg-emerald-100", accent: "text-emerald-600", avatar: "bg-emerald-600" },
-  { card: "bg-violet-100", accent: "text-violet-600", avatar: "bg-violet-600" },
+  { card: "bg-orange-100", accent: "text-orange-600", avatar: "bg-orange-600", text: "text-stone-900", meta: "text-stone-700", name: "text-stone-900" },
+  { card: "bg-stone-900", accent: "text-orange-400", avatar: "bg-orange-500", text: "text-white", meta: "text-stone-300", name: "text-white" },
+  { card: "bg-amber-100", accent: "text-amber-600", avatar: "bg-amber-600", text: "text-stone-900", meta: "text-stone-700", name: "text-stone-900" },
+  { card: "bg-rose-100", accent: "text-rose-500", avatar: "bg-rose-500", text: "text-stone-900", meta: "text-stone-700", name: "text-stone-900" },
 ];
 
 const sectionClass = "py-14 sm:py-20 border-t border-stone-100";
@@ -633,10 +634,10 @@ export default function Home({ studies }: HomeProps) {
                           className={`h-8 w-8 ${tone.accent}`}
                           aria-hidden="true"
                         />
-                        <blockquote className="mt-3 flex-1 text-lg leading-relaxed text-stone-900">
+                        <blockquote className={`mt-3 flex-1 text-lg leading-relaxed ${tone.text}`}>
                           {t.quote}
                         </blockquote>
-                        <figcaption className="mt-6 flex items-center gap-3 text-sm text-stone-700">
+                        <figcaption className={`mt-6 flex items-center gap-3 text-sm ${tone.meta}`}>
                           <span
                             className={`inline-flex h-10 w-10 flex-none items-center justify-center rounded-full text-sm font-bold text-white ${tone.avatar}`}
                             aria-hidden="true"
@@ -644,7 +645,7 @@ export default function Home({ studies }: HomeProps) {
                             {initials}
                           </span>
                           <span>
-                            <span className="block font-semibold text-stone-900">
+                            <span className={`block font-semibold ${tone.name}`}>
                               {t.name}
                             </span>
                             {t.role}, {t.company}
