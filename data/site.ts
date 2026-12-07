@@ -21,7 +21,6 @@ export const BRAND_LOGOS: { name: string; src: string }[] = [
   { name: 'HP', src: '/logos/hp.svg' },
   { name: 'Autodesk', src: '/logos/autodesk.svg' },
   { name: 'Timberland', src: '/logos/timberland.svg' },
-  { name: "Levi's", src: '/logos/levis.svg' },
   { name: 'Calvin Klein', src: '/logos/calvin-klein.svg' },
   { name: 'Heinz', src: '/logos/heinz.svg' },
   { name: 'Vakıfbank', src: '/logos/vakifbank.svg' },
@@ -35,7 +34,7 @@ export const BRAND_GROUPS: { label: string; brands: string[] }[] = [
     label: 'Global and national brands, agency side',
     brands: [
       'Coca-Cola', 'Sanofi', 'Pfizer', 'Peugeot', 'Renault', 'HP', 'Autodesk',
-      "Levi's", 'Dockers', 'Calvin Klein', 'Heinz', 'Sazerac', 'Wall Street English',
+      'Calvin Klein', 'Heinz', 'Sazerac', 'Wall Street English',
       'Kahve Dünyası', 'Sütaş', 'Uludağ', 'Şölen', 'Paşabahçe', 'Petrol Ofisi',
       'MNG Kargo', 'Vakıfbank', 'Odeabank', 'NN Hayat',
     ],
