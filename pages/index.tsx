@@ -235,11 +235,10 @@ const offers: {
 // About section: what a client gets. Each line restates something already on the site
 // (services, method, fit sections).
 const aboutPromises = [
-  "Senior, hands-on help, part-time, so you don't need a full-time hire or an agency.",
-  "Tracking you can trust, so you know which channels bring customers who stay.",
-  "Weekly tests on where people drop off, and an end to spend that doesn't pay.",
-  "Tracking, emails, reporting and AI workflows that keep running, handed over to your team.",
-];
+  "Senior, hands-on help, part-time. No full-time hire, no agency.",
+  "Tracking you can trust, and spend cut where it doesn't pay.",
+  "Systems your team keeps running after I hand them over.",
+]
 
 const aboutFacts: { icon: LucideIcon; value: string; label: string }[] = [
   { icon: Briefcase, value: "10+ years", label: "in growth marketing" },
@@ -370,15 +369,15 @@ export default function Home({ studies }: HomeProps) {
               <figure className="relative lg:col-span-5">
                 <div className="relative">
                   <Image
-                    src="/ferhan-sahin-hackathon-judge.jpg"
-                    alt="Ferhan Sahin on stage with the other judges at Grona's Growth Marketing Hackathon at 42 Lisboa"
-                    width={1200}
-                    height={900}
+                    src="/ferhan-sahin-speaking.jpg"
+                    alt="Ferhan Sahin speaking to an audience in Lisbon"
+                    width={900}
+                    height={600}
                     priority
                     className="aspect-[4/3] w-full rounded-3xl object-cover shadow-sm"
                   />
                   <span className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-stone-900 shadow-sm">
-                    Hackathon judge and mentor, Lisbon 2026
+                    Speaking in Lisbon
                   </span>
                 </div>
                 <figcaption className="mt-4 flex items-start gap-3 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm">
@@ -676,49 +675,41 @@ export default function Home({ studies }: HomeProps) {
             <Container className={sectionClass}>
               <Eyebrow as="h2">About</Eyebrow>
               <div className="mt-6 grid grid-cols-1 items-start gap-8 md:grid-cols-5 md:gap-12">
-                <div className="mx-auto w-full max-w-md md:order-last md:col-span-2 md:max-w-none">
+                <div className="relative mx-auto w-full max-w-md md:order-last md:col-span-2 md:max-w-none">
                   <Image
-                    src="/ferhan-sahin-speaking.jpg"
-                    alt="Ferhan Sahin speaking to an audience in Lisbon"
-                    width={900}
-                    height={600}
-                    className="aspect-[3/2] w-full rounded-2xl object-cover"
+                    src="/ferhan-sahin-hackathon-judge.jpg"
+                    alt="Ferhan Sahin on stage with the other judges at Grona's Growth Marketing Hackathon at 42 Lisboa"
+                    width={1200}
+                    height={900}
+                    className="aspect-[4/3] w-full rounded-2xl object-cover"
                   />
+                  <span className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-stone-900 shadow-sm">
+                    Hackathon judge and mentor, Lisbon 2026
+                  </span>
                 </div>
                 <div className="md:col-span-3">
                   <h3 className="text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl">
                     Senior growth help, without a full-time hire.
                   </h3>
-                  <div className="mt-4 space-y-4 text-lg leading-relaxed text-stone-700">
-                    <p>
-                      You&apos;re spending on marketing every month, but the
-                      numbers don&apos;t add up and nobody senior has the time
-                      to fix it. That&apos;s where I come in.
-                    </p>
-                    <p>
-                      I&apos;m Ferhan, a fractional growth marketing partner in
-                      Lisbon. For 10+ years I&apos;ve worked on both sides:
-                      strategy for brands such as Coca-Cola, Renault and
-                      Sanofi, and in-house at startups, often as the only
-                      marketer. I led the strategy for a{" "}
-                      <Link
-                        href="/case-studies/uni-compare/"
-                        className="font-medium text-orange-700 underline underline-offset-4"
-                      >
-                        Uni Compare
-                      </Link>{" "}
-                      campaign that took the app to #1 in Education on the App
-                      Store and cut cost per install from £3.28 to £1.12. At{" "}
-                      <Link
-                        href="/case-studies/meetball/"
-                        className="font-medium text-orange-700 underline underline-offset-4"
-                      >
-                        Meetball
-                      </Link>
-                      , new users grew from 887 to 3,401 a month between April
-                      and June.
-                    </p>
-                  </div>
+                  <p className="mt-4 text-lg leading-relaxed text-stone-700">
+                    I&apos;m Ferhan, a fractional growth marketing partner in
+                    Lisbon, with 10+ years across global brands and startups.
+                    I led the strategy that took{" "}
+                    <Link
+                      href="/case-studies/uni-compare/"
+                      className="font-medium text-orange-700 underline underline-offset-4"
+                    >
+                      Uni Compare
+                    </Link>{" "}
+                    to #1 in Education on the App Store. At{" "}
+                    <Link
+                      href="/case-studies/meetball/"
+                      className="font-medium text-orange-700 underline underline-offset-4"
+                    >
+                      Meetball
+                    </Link>
+                    , new users grew from 887 to 3,401 a month.
+                  </p>
                   <p className="mt-6 font-semibold text-stone-900">
                     What you get working with me
                   </p>
