@@ -689,27 +689,27 @@ export default function Home({ studies }: HomeProps) {
                 </div>
                 <div className="md:col-span-3">
                   <h3 className="text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl">
-                    Growth marketing that shows up in the numbers.
+                    Hi, I&apos;m Ferhan.
                   </h3>
-                  <p className="mt-4 text-lg leading-relaxed text-stone-700">
-                    I&apos;m Ferhan, a growth marketing lead in Lisbon, with 10+
-                    years across global brands and startups.
-                    I led the strategy that took{" "}
-                    <Link
-                      href="/case-studies/uni-compare/"
-                      className="font-medium text-orange-700 underline underline-offset-4"
-                    >
-                      Uni Compare
-                    </Link>{" "}
-                    to #1 in Education on the App Store. At{" "}
-                    <Link
-                      href="/case-studies/meetball/"
-                      className="font-medium text-orange-700 underline underline-offset-4"
-                    >
-                      Meetball
-                    </Link>
-                    , new users grew from 887 to 3,401 a month.
-                  </p>
+                  <div className="mt-4 space-y-4 text-lg leading-relaxed text-stone-700">
+                    <p>
+                      I&apos;m a growth marketing lead in Lisbon, and I really
+                      love what I do: working out why people sign up, come back
+                      and pay, then helping more of them do it.
+                    </p>
+                    <p>
+                      I studied economics and entrepreneurship. In 10+ years
+                      I&apos;ve worked across many parts of marketing, from PR
+                      to lifecycle marketing, for global brands, agencies and
+                      startups. So I see the whole journey, not just one
+                      channel.
+                    </p>
+                    <p>
+                      Outside client work, I help grow AI Builders Lisbon
+                      through its events, and this year I judged Grona&apos;s
+                      Growth Marketing Hackathon at 42 Lisboa.
+                    </p>
+                  </div>
                   <p className="mt-6 font-semibold text-stone-900">
                     What you get working with me
                   </p>
