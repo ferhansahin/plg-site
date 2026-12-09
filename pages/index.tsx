@@ -235,7 +235,7 @@ const offers: {
 // About section: what a client gets. Each line restates something already on the site
 // (services, method, fit sections).
 const aboutPromises = [
-  "Senior, hands-on help. No full-time hire, no agency.",
+  "Senior, hands-on help from one person, not an agency.",
   "Tracking you can trust, and spend cut where it doesn't pay.",
   "Systems your team keeps running after I hand them over.",
 ]
@@ -689,11 +689,11 @@ export default function Home({ studies }: HomeProps) {
                 </div>
                 <div className="md:col-span-3">
                   <h3 className="text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl">
-                    Senior growth help, without a full-time hire.
+                    I help companies grow with growth marketing.
                   </h3>
                   <p className="mt-4 text-lg leading-relaxed text-stone-700">
-                    I&apos;m Ferhan, a fractional growth marketing partner in
-                    Lisbon, with 10+ years across global brands and startups.
+                    I&apos;m Ferhan, based in Lisbon, with 10+ years in growth
+                    marketing across global brands and startups.
                     I led the strategy that took{" "}
                     <Link
                       href="/case-studies/uni-compare/"
