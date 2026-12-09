@@ -235,7 +235,7 @@ const offers: {
 // About section: what a client gets. Each line restates something already on the site
 // (services, method, fit sections).
 const aboutPromises = [
-  "Senior, hands-on help, part-time. No full-time hire, no agency.",
+  "Senior, hands-on help. No full-time hire, no agency.",
   "Tracking you can trust, and spend cut where it doesn't pay.",
   "Systems your team keeps running after I hand them over.",
 ]
