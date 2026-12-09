@@ -45,6 +45,13 @@ export interface CaseStudy {
   // Card shown on the homepage and the index: "{client}: {cardTitle}".
   cardTitle: string;
   cardText: string;
+  // Optional before/after bars shown on the card. Use only numbers from metrics.
+  cardChart?: {
+    caption: string;
+    bars: { label: string; value: number; display: string }[];
+    // The second bar is the better result even though it is smaller (e.g. cost).
+    lowerIsBetter?: boolean;
+  };
   when: string;
   role: string;
   scope?: string;
@@ -74,6 +81,13 @@ export const caseStudies: CaseStudy[] = [
     cardTitle: 'an AI-native lifecycle programme, built from zero',
     cardText:
       'Head of Growth. Onboarding, activation and retention journeys across email, push and in-app for three user types, drafted with Claude in about 2 hours and built into a pipeline from strategy to live template. New users grew from 887 to 3,401 a month between April and June 2026.',
+    cardChart: {
+      caption: 'New users a month, 2026',
+      bars: [
+        { label: 'Apr', value: 887, display: '887' },
+        { label: 'Jun', value: 3401, display: '3,401' },
+      ],
+    },
     when: 'Nov 2025 to Jun 2026',
     role: 'Head of Growth, the only marketer',
     scope: 'Lifecycle strategy, email and notification programme, tracking and funnel dashboard',
@@ -200,6 +214,14 @@ export const caseStudies: CaseStudy[] = [
     cardTitle: 'Clearing 2023 campaign',
     cardText:
       'Strategy lead, with 360 OM. Installs up 38% to 54,380 and registrations up 43% to 32,239, while cost per install fell from £3.28 to £1.12. #1 in Education on the App Store on Results Day (#8 overall).',
+    cardChart: {
+      caption: 'Cost per install, Clearing 2023',
+      bars: [
+        { label: 'Before', value: 3.28, display: '£3.28' },
+        { label: 'After', value: 1.12, display: '£1.12' },
+      ],
+      lowerIsBetter: true,
+    },
     when: '1 July to 17 August 2023',
     role: 'Strategy lead, Clearing 2023 TikTok campaign (with 360 OM)',
     metrics: [

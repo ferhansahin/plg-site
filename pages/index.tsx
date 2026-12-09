@@ -5,6 +5,7 @@ import Image from "next/image";
 import type { GetStaticProps } from "next";
 import {
   ArrowRight,
+  BadgeCheck,
   Award,
   BarChart3,
   Bot,
@@ -210,12 +211,17 @@ const offers: {
   title: string;
   text: string;
   flagship?: boolean;
+  bestFor: string;
+  // A real result from a case study that shows this kind of work.
+  proof: { stat: string; text: string; client: string; href: string };
 }[] = [
   {
     icon: Search,
     label: "Start here",
     title: "Growth diagnostic",
     text: "A straight review of your tracking, funnel and channels: what to stop, keep and test next.",
+    bestFor: "Teams whose numbers have flattened and nobody knows why",
+    proof: { stat: "~30k", text: "monthly users, with event tracking and drop-off analysis", client: "Crawler", href: "/case-studies/crawler/" },
   },
   {
     icon: Wrench,
@@ -223,12 +229,16 @@ const offers: {
     flagship: true,
     title: "Growth system build",
     text: "I find where you lose customers, fix it, and set up tracking, outreach, emails and reporting that keep running. Plus a 90-day plan.",
+    bestFor: "Startups ready to grow that don't have the systems yet",
+    proof: { stat: "887 → 3,401", text: "new users a month, after a lifecycle programme built from zero", client: "Meetball", href: "/case-studies/meetball/" },
   },
   {
     icon: RefreshCw,
     label: "After the build",
     title: "Ongoing growth consultancy",
     text: "A team of marketing experts, supported by AI agents, working on your growth continuously: weekly numbers, tests, automations and a sharper in-house team.",
+    bestFor: "Teams that want growth to keep going after the build",
+    proof: { stat: "£3.28 → £1.12", text: "cost per install over a seven-week campaign, optimised as it ran", client: "Uni Compare", href: "/case-studies/uni-compare/" },
   },
 ];
 
@@ -427,7 +437,11 @@ export default function Home({ studies }: HomeProps) {
                 </div>
               ))}
             </dl>
-            <p className="mt-8 text-sm text-stone-600">
+            <p className="mt-6 flex items-start gap-2 text-sm font-medium text-stone-800">
+              <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-orange-700" aria-hidden="true" />
+              Every number here is from a real client project, and links to its case study.
+            </p>
+            <p className="mt-3 text-sm text-stone-600">
               Coca-Cola, Renault, Peugeot, Sanofi, Pfizer, Leica and 80+
               startups and agencies.
             </p>
@@ -529,6 +543,38 @@ export default function Home({ studies }: HomeProps) {
                     >
                       {o.text}
                     </p>
+                    <p
+                      className={`mt-4 text-sm ${o.flagship ? "text-orange-50/90" : "text-stone-700"}`}
+                    >
+                      <span
+                        className={`block text-xs font-semibold uppercase tracking-[0.14em] ${o.flagship ? "text-orange-300" : "text-stone-500"}`}
+                      >
+                        Best for
+                      </span>
+                      {o.bestFor}
+                    </p>
+                    <div className="mt-auto pt-5">
+                      <Link
+                        href={o.proof.href}
+                        className={`block rounded-xl p-4 transition-colors ${o.flagship ? "bg-white/10 hover:bg-white/15" : "bg-orange-50 hover:bg-orange-100"}`}
+                      >
+                        <span
+                          className={`block text-xs font-semibold uppercase tracking-[0.14em] ${o.flagship ? "text-orange-300" : "text-orange-700"}`}
+                        >
+                          Proof: {o.proof.client}
+                        </span>
+                        <span
+                          className={`mt-1 block text-2xl font-extrabold tracking-tight ${o.flagship ? "text-white" : "text-stone-900"}`}
+                        >
+                          {o.proof.stat}
+                        </span>
+                        <span
+                          className={`mt-1 block text-sm leading-snug ${o.flagship ? "text-orange-50/90" : "text-stone-700"}`}
+                        >
+                          {o.proof.text}
+                        </span>
+                      </Link>
+                    </div>
                   </div>
                 ))}
               </div>

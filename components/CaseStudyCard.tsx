@@ -17,6 +17,7 @@ export const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ study, headingLeve
           <DraftLabel />
         </div>
       )}
+      <CardVisual study={study} />
       <Heading className="text-xl font-semibold leading-snug">
         {study.client}: {study.cardTitle}
       </Heading>
@@ -31,6 +32,53 @@ export const CaseStudyCard: React.FC<CaseStudyCardProps> = ({ study, headingLeve
         </Link>
       </div>
     </article>
+  );
+};
+
+// Small before/after chart, or the lead metric, at the top of the card.
+const CardVisual: React.FC<{ study: CaseStudy }> = ({ study }) => {
+  const chart = study.cardChart;
+  if (chart) {
+    const max = Math.max(...chart.bars.map((b) => b.value));
+    return (
+      <figure className="mb-5 rounded-xl bg-orange-50 p-4">
+        <div className="flex h-24 items-end gap-3" aria-hidden="true">
+          {chart.bars.map((b, i) => {
+            const best = chart.lowerIsBetter ? i === chart.bars.length - 1 : b.value === max;
+            return (
+              <div key={b.label} className="flex flex-1 flex-col items-center justify-end gap-1 h-full">
+                <span className={`text-sm font-bold ${best ? 'text-orange-700' : 'text-stone-500'}`}>
+                  {b.display}
+                </span>
+                <div
+                  className={`w-full rounded-t-md ${best ? 'bg-orange-600' : 'bg-stone-300'}`}
+                  style={{ height: `${Math.max(8, (b.value / max) * 64)}px` }}
+                />
+              </div>
+            );
+          })}
+        </div>
+        <div className="mt-1 flex gap-3 text-xs text-stone-500" aria-hidden="true">
+          {chart.bars.map((b) => (
+            <span key={b.label} className="flex-1 text-center">{b.label}</span>
+          ))}
+        </div>
+        <figcaption className="mt-2 text-xs font-medium text-stone-600">
+          {chart.caption}
+          <span className="sr-only">
+            : {chart.bars.map((b) => `${b.label} ${b.display}`).join(', ')}
+          </span>
+        </figcaption>
+      </figure>
+    );
+  }
+  const m = study.metrics[0];
+  if (!m) return null;
+  return (
+    <div className="mb-5 rounded-xl bg-orange-50 p-4">
+      <p className="text-3xl font-extrabold tracking-tight text-orange-700">{m.value}</p>
+      <p className="mt-1 text-xs font-medium text-stone-600">{m.label}</p>
+    </div>
   );
 };
 
