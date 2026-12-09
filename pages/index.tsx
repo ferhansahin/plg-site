@@ -66,7 +66,7 @@ const fit: { icon: LucideIcon; title: string; text: string; tags: string[] }[] =
   {
     icon: Rocket,
     title: "You're launching something new",
-    text: "A new product or a new country. I've launched in five.",
+    text: "A new product or a new country. I've launched in nine.",
     tags: ["Launches", "Market entry"],
   },
   {
