@@ -694,7 +694,7 @@ export default function Home({ studies }: HomeProps) {
                   <div className="mt-4 space-y-4 text-lg leading-relaxed text-stone-700">
                     <p>
                       I&apos;m a growth marketing lead in Lisbon, and I really
-                      love what I do: helping fast-growing companies grow even
+                      love what I do: I help fast-growing companies grow even
                       faster.
                     </p>
                     <p>
