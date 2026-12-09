@@ -676,13 +676,31 @@ export default function Home({ studies }: HomeProps) {
                   />
                 </div>
                 <div className="md:col-span-3">
-                  <p className="text-lg leading-relaxed text-stone-700">
-                    Agencies for Coca-Cola, Renault and Sanofi first, then
-                    in-house at startups, often as the only marketer. I&apos;ve
-                    helped grow AI Builders Lisbon through its events, and in
-                    2026 I judged Grona&apos;s Growth Marketing Hackathon at 42
-                    Lisboa.
-                  </p>
+                  <h3 className="text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl">
+                    A senior growth marketer, part-time, on your team.
+                  </h3>
+                  <div className="mt-4 space-y-4 text-lg leading-relaxed text-stone-700">
+                    <p>
+                      I&apos;m Ferhan, a fractional growth marketing partner
+                      based in Lisbon. I work with funded startups, scale-ups
+                      and established brands to find where they lose
+                      customers, fix it, and leave behind tracking, reporting
+                      and AI workflows their own team can run.
+                    </p>
+                    <p>
+                      I started agency-side, on strategy and measurement for
+                      brands such as Coca-Cola, Renault and Sanofi. Then I
+                      moved in-house at startups, often as the only marketer,
+                      doing the whole job from tracking and paid channels to
+                      lifecycle emails. So I can plan like a brand and ship
+                      like a startup.
+                    </p>
+                    <p>
+                      Outside client work, I&apos;ve helped grow AI Builders
+                      Lisbon through its events, and in 2026 I judged
+                      Grona&apos;s Growth Marketing Hackathon at 42 Lisboa.
+                    </p>
+                  </div>
                   <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
                     {aboutFacts.map((f) => (
                       <li
