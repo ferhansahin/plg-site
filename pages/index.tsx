@@ -705,11 +705,11 @@ export default function Home({ studies }: HomeProps) {
                       channel.
                     </p>
                     <p>
-                      Outside client work, I help the AI Builders Lisbon
-                      community grow through its events. This year I sat on
-                      the jury at Grona&apos;s Growth Marketing Hackathon at 42
-                      Lisboa, helping choose the best growth marketing
-                      proposal.
+                      Outside client work, I help grow AI Builders Lisbon
+                      through its events. This year I sat on the jury at
+                      Grona&apos;s Growth Marketing Hackathon at 42 Lisboa,
+                      mentoring the teams and helping choose the best growth
+                      marketing proposal.
                     </p>
                   </div>
                   <p className="mt-6 font-semibold text-stone-900">
