@@ -228,14 +228,14 @@ const offers: {
     icon: RefreshCw,
     label: "After the build",
     title: "Ongoing growth consultancy",
-    text: "Part-time senior help: weekly numbers, tests and automations, and a sharper team.",
+    text: "A team of marketing experts, supported by AI agents, working on your growth continuously: weekly numbers, tests, automations and a sharper in-house team.",
   },
 ];
 
 // About section: what a client gets. Each line restates something already on the site
 // (services, method, fit sections).
 const aboutPromises = [
-  "Senior, hands-on help from one person, not an agency.",
+  "Senior, hands-on help, backed by a team of marketing experts and AI agents.",
   "Tracking you can trust, and spend cut where it doesn't pay.",
   "Systems your team keeps running after I hand them over.",
 ]
