@@ -242,7 +242,7 @@ const aboutPromises = [
 
 const aboutFacts: { icon: LucideIcon; value: string; label: string }[] = [
   { icon: Briefcase, value: "10+ years", label: "in growth marketing" },
-  { icon: Globe2, value: "5 countries", label: "Türkiye, India, UK, US, Portugal" },
+  { icon: Globe2, value: "9+ countries", label: "brands across Europe, the UK, US, Türkiye and India" },
   { icon: Users, value: "80+", label: "startups, agencies and brands" },
   { icon: Award, value: "2× winner", label: "UK Digital Excellence Awards" },
   { icon: Languages, value: "4 languages", label: "Turkish, English, some Portuguese and German" },
