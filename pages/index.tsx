@@ -9,6 +9,7 @@ import {
   BarChart3,
   Bot,
   Briefcase,
+  CheckCircle2,
   Gauge,
   Globe2,
   Languages,
@@ -229,6 +230,15 @@ const offers: {
     title: "Ongoing growth consultancy",
     text: "Part-time senior help: weekly numbers, tests and automations, and a sharper team.",
   },
+];
+
+// About section: what a client gets. Each line restates something already on the site
+// (services, method, fit sections).
+const aboutPromises = [
+  "Senior, hands-on help, part-time, so you don't need a full-time hire or an agency.",
+  "Tracking you can trust, so you know which channels bring customers who stay.",
+  "Weekly tests on where people drop off, and an end to spend that doesn't pay.",
+  "Tracking, emails, reporting and AI workflows that keep running, handed over to your team.",
 ];
 
 const aboutFacts: { icon: LucideIcon; value: string; label: string }[] = [
@@ -677,31 +687,62 @@ export default function Home({ studies }: HomeProps) {
                 </div>
                 <div className="md:col-span-3">
                   <h3 className="text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl">
-                    A senior growth marketer, part-time, on your team.
+                    Senior growth help, without a full-time hire.
                   </h3>
                   <div className="mt-4 space-y-4 text-lg leading-relaxed text-stone-700">
                     <p>
-                      I&apos;m Ferhan, a fractional growth marketing partner
-                      based in Lisbon. I work with funded startups, scale-ups
-                      and established brands to find where they lose
-                      customers, fix it, and leave behind tracking, reporting
-                      and AI workflows their own team can run.
+                      You&apos;re spending on marketing every month, but the
+                      numbers don&apos;t add up and nobody senior has the time
+                      to fix it. That&apos;s where I come in.
                     </p>
                     <p>
-                      I started agency-side, on strategy and measurement for
-                      brands such as Coca-Cola, Renault and Sanofi. Then I
-                      moved in-house at startups, often as the only marketer,
-                      doing the whole job from tracking and paid channels to
-                      lifecycle emails. So I can plan like a brand and ship
-                      like a startup.
-                    </p>
-                    <p>
-                      Outside client work, I&apos;ve helped grow AI Builders
-                      Lisbon through its events, and in 2026 I judged
-                      Grona&apos;s Growth Marketing Hackathon at 42 Lisboa.
+                      I&apos;m Ferhan, a fractional growth marketing partner in
+                      Lisbon. For 10+ years I&apos;ve worked on both sides:
+                      strategy for brands such as Coca-Cola, Renault and
+                      Sanofi, and in-house at startups, often as the only
+                      marketer. I led the strategy for a{" "}
+                      <Link
+                        href="/case-studies/uni-compare/"
+                        className="font-medium text-orange-700 underline underline-offset-4"
+                      >
+                        Uni Compare
+                      </Link>{" "}
+                      campaign that took the app to #1 in Education on the App
+                      Store and cut cost per install from £3.28 to £1.12. At{" "}
+                      <Link
+                        href="/case-studies/meetball/"
+                        className="font-medium text-orange-700 underline underline-offset-4"
+                      >
+                        Meetball
+                      </Link>
+                      , new users grew from 887 to 3,401 a month between April
+                      and June.
                     </p>
                   </div>
-                  <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  <p className="mt-6 font-semibold text-stone-900">
+                    What you get working with me
+                  </p>
+                  <ul className="mt-3 space-y-2 text-base leading-relaxed text-stone-700">
+                    {aboutPromises.map((item) => (
+                      <li key={item} className="flex items-start gap-3">
+                        <CheckCircle2
+                          className="mt-1 h-5 w-5 flex-none text-orange-700"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href={CALENDLY_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`${darkButton} mt-6`}
+                  >
+                    Book a 30-minute call{" "}
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                  <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3">
                     {aboutFacts.map((f) => (
                       <li
                         key={f.label}
