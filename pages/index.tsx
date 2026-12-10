@@ -358,6 +358,17 @@ export default function Home({ studies }: HomeProps) {
                   brands and fast-growing startups. I prove it in the numbers,
                   then set up AI that keeps it working.
                 </p>
+                <ul className="mt-5 flex flex-wrap gap-2" aria-label="Previous agencies">
+                  {["Ex Wunderman Thompson", "Ex Omnicom Media Group"].map((x) => (
+                    <li
+                      key={x}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3 py-1 text-sm font-medium text-stone-800"
+                    >
+                      <Briefcase className="h-3.5 w-3.5 text-orange-700" aria-hidden="true" />
+                      {x}
+                    </li>
+                  ))}
+                </ul>
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <a
                     href={CALENDLY_URL}
@@ -746,8 +757,9 @@ export default function Home({ studies }: HomeProps) {
                     <p>
                       I studied economics and entrepreneurship. In 10+ years
                       I&apos;ve worked across many parts of marketing, from PR
-                      to lifecycle marketing, for global brands, agencies and
-                      startups. So I see the whole journey, not just one
+                      to lifecycle marketing: for global brands at Wunderman
+                      Thompson and Omnicom Media Group, then for startups. So I
+                      see the whole journey, not just one
                       channel.
                     </p>
                     <p>
