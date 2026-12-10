@@ -358,17 +358,16 @@ export default function Home({ studies }: HomeProps) {
                   brands and fast-growing startups. I prove it in the numbers,
                   then set up AI that keeps it working.
                 </p>
-                <ul className="mt-5 flex flex-wrap gap-2" aria-label="Previous agencies">
-                  {["Ex Wunderman Thompson", "Ex Omnicom Media Group"].map((x) => (
-                    <li
-                      key={x}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3 py-1 text-sm font-medium text-stone-800"
-                    >
-                      <Briefcase className="h-3.5 w-3.5 text-orange-700" aria-hidden="true" />
-                      {x}
-                    </li>
-                  ))}
-                </ul>
+                <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-700">
+                    Previously at
+                  </span>
+                  <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-base font-bold tracking-tight text-stone-900">
+                    <li>Wunderman Thompson</li>
+                    <li aria-hidden="true" className="hidden h-4 w-px bg-stone-300 sm:block" />
+                    <li>Omnicom Media Group</li>
+                  </ul>
+                </div>
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   <a
                     href={CALENDLY_URL}
