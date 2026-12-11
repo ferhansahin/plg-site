@@ -452,7 +452,7 @@ export default function Home({ studies }: HomeProps) {
               Every number here is from a real client project, and links to its case study.
             </p>
             <p className="mt-3 text-sm text-stone-600">
-              Coca-Cola, Renault, Peugeot, Sanofi, Pfizer, Leica and 80+
+              Coca-Cola, Renault, Peugeot, Sanofi, Pfizer and 80+
               startups and agencies.
             </p>
           </Container>

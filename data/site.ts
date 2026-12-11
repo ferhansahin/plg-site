@@ -17,7 +17,6 @@ export const BRAND_LOGOS: { name: string; src: string }[] = [
   { name: 'Pfizer', src: '/logos/pfizer.svg' },
   { name: 'Renault', src: '/logos/renault.svg' },
   { name: 'Peugeot', src: '/logos/peugeot.svg' },
-  { name: 'Leica', src: '/logos/leica.svg' },
   { name: 'HP', src: '/logos/hp.svg' },
   { name: 'Autodesk', src: '/logos/autodesk.svg' },
   { name: 'Timberland', src: '/logos/timberland.svg' },
@@ -25,8 +24,6 @@ export const BRAND_LOGOS: { name: string; src: string }[] = [
   { name: 'Heinz', src: '/logos/heinz.svg' },
   { name: 'Vakıfbank', src: '/logos/vakifbank.svg' },
   { name: 'Odeabank', src: '/logos/odeabank.png' },
-  { name: 'Genesys', src: '/logos/genesys.svg' },
-  { name: 'Otokar', src: '/logos/otokar.svg' },
 ];
 
 export const BRAND_GROUPS: { label: string; brands: string[] }[] = [
@@ -42,7 +39,7 @@ export const BRAND_GROUPS: { label: string; brands: string[] }[] = [
   {
     label: 'Startups and consumer apps',
     brands: [
-      'Uni Compare', 'Crawler', 'Vana Health', 'Trip to Japan', 'izisend', 'EzFill', 'Leica', 'Vexo',
+      'Uni Compare', 'Crawler', 'Vana Health', 'Trip to Japan', 'izisend', 'EzFill', 'Vexo',
       'Malibu Financial',
     ],
   },
@@ -55,7 +52,7 @@ export const BRAND_GROUPS: { label: string; brands: string[] }[] = [
   },
   {
     label: 'B2B and technology',
-    brands: ['Nebim', 'Solita', 'Genesys', 'Otokar', 'Transgroom', 'Networkser Group BV', 'WayCool Foods', 'Kamachi Steel Bars'],
+    brands: ['Nebim', 'Solita', 'Transgroom', 'Networkser Group BV', 'WayCool Foods', 'Kamachi Steel Bars'],
   },
 ];
 
