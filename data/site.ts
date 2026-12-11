@@ -4,7 +4,7 @@ export const CONTACT_EMAIL = 'ferhanthenomad@gmail.com';
 export const CONTACT_PHONE = '+351 93828 4428';
 export const CONTACT_LINKEDIN = 'https://www.linkedin.com/in/ferhansahin/';
 export const CONTACT_WHATSAPP = 'http://wa.me/351938284428';
-export const CALENDLY_URL = 'https://calendly.com/ferhanthenomad/30min';
+export const CALENDLY_URL = 'https://calendly.com/ferhansahinn/new-meeting';
 export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
 // Brand groups shown on the homepage, by type of client (Ferhan, 6 Dec 2026).
